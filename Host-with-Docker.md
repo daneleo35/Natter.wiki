@@ -8,6 +8,8 @@ Choose **Docker Compose** in the Ubuntu installer for a server reachable by IP. 
 
 To [list the server publicly](Manage-a-community#list-your-server-publicly), enable **Public server** in Natter. For the manual Caddy setup, set `NATTER_PUBLIC_URL` under the Compose `app` service’s `environment` to your HTTPS address and run `docker compose up -d` first.
 
+For a guided installation, run `sudo docker compose --project-directory /opt/natter-docker ps` to check that the app and database are healthy. Keep the project’s `.env` and its database, files and TLS data when updating or backing up. [Guided Docker backup](https://officialgamershub.com/Natter/host-docker/#back-up-guided-docker) · [Guided Docker updates](https://officialgamershub.com/Natter/host-docker/#update-guided-docker)
+
 ## Prepare the host
 
 - Install [Docker Engine and the Compose plugin](https://docs.docker.com/engine/install/ubuntu/) for your Linux host. Check with `docker compose version`. Install `curl` and `openssl` if they’re missing.

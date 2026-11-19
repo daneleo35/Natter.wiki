@@ -1,22 +1,19 @@
 ## Start here
 
-- [Join your first server](Join-your-first-server) to set up your headset and connect to a friend.
-- [Host a Natter server on Linux](Host-a-Natter-server-on-Linux) to install the server and open it to your community.
+- [Join your first server](Join-your-first-server) to install the Windows or Ubuntu client, set up your headset and connect to a friend.
+- [Download Natter](https://github.com/daneleo35/Natter/releases/latest) to get the current clients and server packages.
 
-## Client guides
+## Host a server
 
-- [Screen sharing](Screen-sharing)
-- [Gameplay clips](Gameplay-clips)
-- [Channel music](Channel-music)
-- [Voice clips and soundboard](Voice-clips-and-soundboard)
-- [Manage a community](Manage-a-community)
-- [Connections, storage and encryption](Connections-storage-and-encryption)
+- [Host a Natter server on Linux](Host-a-Natter-server-on-Linux) to install with systemd.
+- [Host with Docker](Host-with-Docker) to run Natter with Compose.
+- [Host on Windows](Host-on-Windows) to use the guided setup preview or the server ZIP.
+- [Manage a community](Manage-a-community) to list your server publicly, set up roles and moderate clips.
+- [Connections, storage and encryption](Connections-storage-and-encryption) for limits, where files live and who can access voice audio.
 
-[Download Natter](https://github.com/daneleo35/Natter/releases/latest)
+## Use the client
 
-## Website and setup guides
-
-- [Natter website and downloads](https://officialgamershub.com/Natter/)
-- [Host on Windows](Host-on-Windows)
-- [Host with Docker](Host-with-Docker)
-- [All setup guides on the website](https://officialgamershub.com/Natter/guides/)
+- [Use voice, music and screen sharing](Use-voice-music-and-screen-sharing)
+- [Capture gameplay and clip a voice](Capture-gameplay-and-clip-a-voice)
+- [Edit clips and manage the soundboard](Edit-clips-and-manage-the-soundboard)
+- [Client guides on the Natter website](https://officialgamershub.com/Natter/use/)

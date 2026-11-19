@@ -81,7 +81,7 @@ On Ubuntu 24.04 or 26.04 x64, the guided installer asks for the server name, IPv
 
 ## Host directly by IP on a LAN
 
-With Natter 2.2.0 or later, the server can provide HTTPS on its own. Use the IP members can reach, typically the server’s LAN address. A public IP also works when the ports are reachable from outside your network.
+Natter can provide HTTPS on its own. Use the IP members can reach, typically the server’s LAN address. A public IP also works when the ports are reachable from outside your network.
 
 1. Create the private key directory and open the server config.
 
@@ -137,15 +137,15 @@ With Natter 2.2.0 or later, the server can provide HTTPS on its own. Use the IP 
 
 ## Claim ownership and invite a friend
 
-1. In the Windows client, open **Browse servers** and enter the server IP or the reverse proxy’s HTTPS address. Under **Connection method**, choose **Claim server ownership**, enter your **Display name** and the journal’s owner code, and select **Claim and connect**.
+1. Open **Browse servers** in Natter and enter the server IP or the reverse proxy’s HTTPS address. Under **Connection method**, choose **Claim server ownership**, enter your **Display name** and the journal’s owner code, and select **Claim and connect**.
 2. Keep your recovery key private. Open **More actions → Manage virtual server** to verify you have owner access. Set up rooms and permissions in [Manage a community](Manage-a-community).
 3. Send your friend the IP or HTTPS address and any room password they need. After the owner has claimed the server, the friend can choose **Join as new member** and **Join server**. Natter does not require a member invite code. Treat a publicly reachable address as open to member registration and use channel permissions or passwords for private rooms.
 
-For channel music, install FFmpeg and yt-dlp so the service can find them, set `MUSIC_ENABLED=true` in `/etc/natter/natter.env`, and restart. Client-side provider downloads also need the tools on the Windows client’s `PATH`.
+For channel music, install FFmpeg, ffprobe and yt-dlp where the service can find them. If you changed `MUSIC_ENABLED` to `false`, set it back to `true` in `/etc/natter/natter.env` and restart. Playback that fetches media from the desktop client also uses tools on that computer’s `PATH`.
 
 ## List your server publicly
 
-For public listing in Natter 2.3.0 or later, see [List your server publicly](Manage-a-community#list-your-server-publicly). If you use a reverse proxy, set its `NATTER_PUBLIC_URL` in `/etc/natter/natter.env` and restart before enabling the listing.
+To opt in, see [List your server publicly](Manage-a-community#list-your-server-publicly). If you use a reverse proxy, set its `NATTER_PUBLIC_URL` in `/etc/natter/natter.env` and restart before enabling the listing.
 
 ## Back up and update
 
@@ -182,6 +182,6 @@ For public listing in Natter 2.3.0 or later, see [List your server publicly](Man
 
 For direct IP hosting, include `var/lib/natter/tls` in the file archive. Restore it with the rest of your data to keep the server key members already trust.
 
-If the owner loses access, stop Natter and run `sudo -u natter sh -c 'cd /opt/natter && node --env-file=.env server/owner.mjs recover'`. Keep the new code private, start the service again, and claim ownership before the code expires. Recovery revokes existing sessions and can require members to reconnect.
+If the owner loses access, stop Natter, change to `/opt/natter` and run `sudo -u natter node --env-file=.env server/owner.mjs recover`. On a guided installation, use `/opt/natter-node/bin/node` in place of `node`. Start Natter again and use the new code to claim ownership before it expires. Recovery revokes existing sessions and can require members to reconnect.
 
 [Read this guide on the Natter website](https://officialgamershub.com/Natter/host-linux/).

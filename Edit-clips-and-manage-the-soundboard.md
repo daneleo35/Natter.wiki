@@ -24,4 +24,6 @@ Older replays with one **Voice chat** track can adjust that track as a whole. Re
 2. Open **Soundboard → Pending review**. Members can check their own submissions and withdraw them. Reviewers can open **Preview**, then choose **Approve** to make a sound playable or **Reject** to remove the submission. Pending sounds use the server’s soundboard storage allowance.
 3. In **Administration → Group permissions**, grant **Approve or reject soundboard uploads** to the reviewers you choose. **Edit other people’s sounds**, **Delete other people’s clips**, and **Stop channel sounds** are separate permissions.
 
-For local playback preferences, use **Settings → Soundboard** to pick **Effects output** and set **Effects volume**, or use **Effects** to mute the soundboard. Under **Settings → Notifications → Notification sounds**, use **Choose file** if you want to add your own local cue for an event. Notification files stay on your device.
+For local playback preferences, use **Settings → Soundboard** to pick **Effects output** and set **Effects volume**, or use **Effects** to mute the soundboard.
+
+Natter ships with no notification sounds. To add your own cue, open **Settings → Notifications → Notification sounds** and select **Choose file** next to **Channel join**, **Channel leave**, or another event. Select **Preview** to hear it and **Remove** to clear it. Notification files stay on your device.

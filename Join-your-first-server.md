@@ -17,9 +17,9 @@ Ask your friend for the server’s IP or HTTPS address, including any custom por
 
 ## Connect and join a channel
 
-In Natter 2.3.0 or later, you can choose a community under **Public servers** in **Browse servers**. For an unlisted server, enter the address the host gave you.
+To join a listed community, choose its name under **Public servers** in **Browse servers**. For an unlisted server, enter the address the host gave you.
 
-For direct IP hosting in Natter 2.2.0 or later, type the IP into **Server address**, for example `192.168.1.20`. Natter uses HTTPS on port 3090 automatically. Include the port if your host changed it, for example `192.168.1.20:3100`. Select **Trust server** the first time you connect. You can compare the key fingerprint in the prompt with your host. Natter remembers the trusted key and blocks the connection if it changes.
+For direct IP hosting, type the IP into **Server address**, for example `192.168.1.20`. Natter uses HTTPS on port 3090 automatically. Include the port if your host changed it, for example `192.168.1.20:3100` or `[fd12::20]:3100` for IPv6. Select **Trust server** the first time you connect. You can compare the key fingerprint in the prompt with your host. Natter remembers the trusted key and blocks the connection if it changes.
 
 1. Select **Browse servers** on the welcome screen or **Connect** in the toolbar. Enter the **Server address**. A server can be reached by address even if it has no public listing.
 2. Under **Connection method**, select **Join as new member**. Enter your **Display name**, then select **Join server**. Returning members can choose a saved server and **Use saved session**, or choose **Use server credentials** if they set a username and password.
@@ -29,9 +29,11 @@ For direct IP hosting in Natter 2.2.0 or later, type the IP into **Server addres
 
 ![The server browser with a server address and display name entered](https://officialgamershub.com/Natter/assets/server-browser.png)
 
-## Update on Linux
+## Check for updates
 
-Select **Updates** in Natter to check GitHub. Download the new DEB and install it with `sudo apt install ./FILENAME.deb`. Saved guest sessions use your desktop keyring. A password-protected local Natter account can store your server sessions if you do not use a keyring.
+Select **Updates** in Natter to check the signed update from GitHub’s latest release. On Windows, Natter verifies and downloads the installer before offering to restart and install. On Ubuntu, open the release from **Updates**, download the new DEB and install it with `sudo apt install ./FILENAME.deb`.
+
+On Ubuntu, saving a guest session uses your desktop keyring. A password-protected local Natter account can also store saved server sessions.
 
 See [Use voice, music and screen sharing](Use-voice-music-and-screen-sharing) for other channel tools.
 

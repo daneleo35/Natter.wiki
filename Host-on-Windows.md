@@ -43,7 +43,7 @@ Invoke-RestMethod http://127.0.0.1:3090/health
 
 ## Host directly by IP on a LAN
 
-With Natter 2.2.0 or later, the server can provide HTTPS on its own. Run `ipconfig` for your LAN IPv4 address. Replace `192.168.1.20` with the actual IP in `.env`. Leave `TRUST_PROXY`, `API_PROXY_IP` and `API_PROXY_TOKEN` unset.
+Natter can provide HTTPS on its own. Run `ipconfig` for your LAN IPv4 address. Replace `192.168.1.20` with the actual IP in `.env`. Leave `TRUST_PROXY`, `API_PROXY_IP` and `API_PROXY_TOKEN` unset.
 
 ```dotenv
 API_BIND=0.0.0.0
@@ -81,5 +81,7 @@ voice.example.org {
 5. On the second PC, enter the HTTPS address in **Browse servers**, pick a different display name and join the same voice channel. Send a message and check you can hear each other both ways.
 
 If you lose access to the owner profile, stop the server and run `node --env-file=.env server/owner.mjs recover` from the server folder. Use the new code to reclaim ownership.
+
+For the scheduled task, backup paths and replacing the server package, see [Back up and update the server](https://officialgamershub.com/Natter/host-windows/#back-up-and-update-the-server).
 
 [Read this guide on the Natter website](https://officialgamershub.com/Natter/host-windows/).

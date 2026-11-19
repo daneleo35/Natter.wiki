@@ -12,7 +12,7 @@ Open **Music and Video** in the toolbar. Paste a supported link in the queue for
 
 Open **Screen Share**, select **Share screen** and pick a window or display. Choose the quality and select **Start sharing**. Other members can select **Live** next to your name. Select **Stop sharing** when you’re finished. The Windows client can share system audio from a display when the channel allows it. Channel voice and channel music continue separately.
 
-## Save and edit gameplay on Windows
+## Save and edit gameplay
 
 1. In **Settings → Recording**, enable the gameplay clipper. Turn on **Include Natter voice chat** for separate speaker tracks. Tell everyone before capturing their voices.
 2. Open **Clips**, select **Choose capture source** and pick the game window or display. You can also enable automatic game detection in Recording settings.

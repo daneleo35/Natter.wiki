@@ -25,7 +25,7 @@ These values are admission and storage settings. Actual voice and screen-sharing
 - Custom notification sounds stay in the local client. The gameplay replay buffer and voice clip history are kept in memory while active. Closing a voice clip draft without saving discards it.
 - The client stores trusted direct-IP server key fingerprints in `server-tls-pins.json` under its local data directory.
 - Saved replays stay in the local **My clips** library until you upload them. **Export**, **Save WAV** and downloads write to the location you choose. A sound added to **Soundboard** or a replay sent to **Shared clips** is copied to the server.
-- If you enable **Record voice chat with Streamlabs**, Natter saves a separate WAV for each captured speaker beside the finished recording. This is a local recording workflow.
+- On Windows, **Record voice chat with Streamlabs** can save a separate WAV for each captured speaker beside the finished recording. This is a local recording workflow.
 
 ## How voice is encrypted
 
@@ -35,4 +35,4 @@ The standard server routes live voice without saving a call recording. A partici
 
 To exclude your voice from individual capture in current Natter clients, turn off **Allow voice recording** in your server profile. The preference is per server and is enforced when recorded clips are submitted or approved. System audio and external recorders can still capture playback.
 
-Remote sign-in, chat, file transfers and signalling use HTTPS and WSS. The host can use a reverse proxy or [serve HTTPS directly on an IP address](Host-a-Natter-server-on-Linux#host-directly-by-ip-on-a-lan) in Natter 2.2.0 and later. On a direct connection, the client remembers the server key after you choose **Trust server**. The voice encryption indicator reports the state of your WebRTC connection to the server.
+Remote sign-in, chat, file transfers and signalling use HTTPS and WSS. The host can use a reverse proxy or [serve HTTPS directly on an IP address](Host-a-Natter-server-on-Linux#host-directly-by-ip-on-a-lan). On a direct IP connection, the client remembers the server key after you choose **Trust server**. The voice encryption indicator reports the state of your WebRTC connection to the server.
