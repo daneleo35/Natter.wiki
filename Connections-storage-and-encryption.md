@@ -21,7 +21,7 @@ These values are admission and storage settings. Actual voice and screen-sharing
 
 ## What stays on your device
 
-- The Windows client stores preferences, audio profiles, shortcuts, favourites, bookmarks and private names under `%APPDATA%\natter-public`. Saved credentials and recovery keys use Windows-protected storage. A local Natter account can keep settings and saved server credentials together and export an encrypted account backup.
+- The client stores preferences, audio profiles, shortcuts, favourites, bookmarks and private names under `%APPDATA%\natter-public` on Windows or `~/.config/natter-public` on Linux, using `XDG_CONFIG_HOME` if set. Saved guest credentials and recovery keys use Windows-protected storage or the Linux desktop keyring. A local Natter account can keep settings and saved server credentials together and export an encrypted account backup.
 - Custom notification sounds stay in the local client. The gameplay replay buffer and voice clip history are kept in memory while active. Closing a voice clip draft without saving discards it.
 - The client stores trusted direct-IP server key fingerprints in `server-tls-pins.json` under its local data directory.
 - Saved replays stay in the local **My clips** library until you upload them. **Export**, **Save WAV** and downloads write to the location you choose. A sound added to **Soundboard** or a replay sent to **Shared clips** is copied to the server.
