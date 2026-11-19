@@ -25,7 +25,7 @@ Ask the people in the channel before recording. In **Settings → Recording**, t
 
 1. In **Edit voice clip**, choose the person from **Speaker**. Enter a sound name.
 2. Drag the waveform selection or set **Start (s)** and **End (s)**. Preview the selection, then use **Keep selection** to trim away the rest.
-3. As the server owner, select **Save to Soundboard** in a channel where soundboard use and uploads are allowed. Find the new sound and use **Play** to play it in the current channel. Other members can use **Save WAV**. A member with upload permission can add the WAV using **Add sound**.
+3. Select **Save to Soundboard** if you can upload sounds in your current channel, or **Submit for review** on a server that requires approval. After publishing, find the sound and select **Play** to play it in your current channel. **Save WAV** exports to a location you choose. See [Capture gameplay and clip a voice](Capture-gameplay-and-clip-a-voice) for the recording opt-out.
 
 ![The Edit voice clip dialog showing the speaker and waveform controls](https://officialgamershub.com/Natter/assets/voice-editor.png)
 

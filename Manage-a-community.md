@@ -10,7 +10,11 @@
 2. In **Group permissions**, choose the group and scope, then set **Allow**, **Deny**, or **Inherit**. Use **User permissions** for an individual override. A powered user rule needs a value higher than the user’s highest group rank at that scope. To check the result, choose a person under **Inspect effective permissions** and select **Inspect** on the permission row.
 3. To assign a group, right-click a member and select **Set groups → Set server groups** or **Set channel groups**. Choose the group and action. The server checks your assignment permission and rank.
 
-Use **Manage virtual server** from the server header or **More actions** for server settings, including the client limit, reserved slots and shared-storage quotas. That screen needs **Edit virtual server settings**. Permissions such as channel editing, group assignment, audit access, kicking and banning can be delegated independently. The server owner claims the initial setup code and is the only role that can publish directly from **Edit voice clip**.
+Use **Manage virtual server** from the server header or **More actions** for server settings, including the client limit, reserved slots and shared-storage quotas. That screen needs **Edit virtual server settings**. The server owner claims the initial setup code and assigns groups. Permissions such as channel editing, group assignment, audit access, kicking and banning can be delegated independently.
+
+Use the **Sound** category in **Group permissions** to control who can upload clips, approve or reject submissions, edit other people’s sounds, delete other people’s clips, or stop channel playback. **Manage virtual server → Storage → Review new soundboard uploads** controls whether uploads become available immediately or go to the review queue. See [Edit clips and manage the soundboard](Edit-clips-and-manage-the-soundboard) for the steps.
+
+For shared gameplay clips, members with **Delete files and folders** can select a clip under **Clips → Shared clips** and choose **Remove shared clip**. This affects the server’s copy.
 
 ## Update a profile or send a GIF
 

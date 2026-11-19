@@ -14,7 +14,7 @@ These values are admission and storage settings. Actual voice and screen-sharing
 
 ## What your host stores
 
-- **PostgreSQL** holds server accounts, password hashes where configured, hashed session and recovery tokens, channel and group settings, profile data, chat and read state, pins, audit entries, file metadata and upload progress. It also stores uploaded soundboard audio and its metadata.
+- **PostgreSQL** holds server accounts, password hashes where configured, hashed session and recovery tokens, channel and group settings, profile data and recording preferences, chat and read state, pins, audit entries, file metadata and upload progress. It also stores uploaded soundboard audio and its metadata, including pending review status.
 - **`FILE_ROOT`** holds file contents, including attachments and uploaded gameplay clips. The archive’s example sets it to `data/files`. The [Linux setup guide](Host-a-Natter-server-on-Linux) puts it in `/var/lib/natter/files`.
 - **Chat retention** differs by conversation. General messages outside named threads and DMs expire after eight hours. Named threads remain until removed. Direct messages are retained by default. `CHAT_RETENTION_DAYS` can apply an expiry to direct messages.
 
@@ -30,5 +30,7 @@ These values are admission and storage settings. Actual voice and screen-sharing
 Natter uses WebRTC DTLS-SRTP between each client and the server for voice, whispers and screen-sharing media. The server runs a selective forwarding unit. It terminates each encrypted transport, can access the media, and sends it over a separate encrypted transport to each recipient. Other people on the network cannot read that media from the transport alone. The host can access the audio passing through the server.
 
 The standard server routes live voice without saving a call recording. A participant can record audio their client can receive with the clipping tools. Saved clips and exported files have their own storage rules described above.
+
+To exclude your voice from individual capture in current Natter clients, turn off **Allow voice recording** in your server profile. The preference is per server and is enforced when recorded clips are submitted or approved. System audio and external recorders can still capture playback.
 
 Remote sign-in, chat, file transfers and signalling use HTTPS and WSS through the host’s TLS proxy. The voice encryption indicator in the client reports the state of your WebRTC connection to the server.
