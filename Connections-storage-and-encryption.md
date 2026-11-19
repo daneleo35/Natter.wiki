@@ -16,12 +16,14 @@ These values are admission and storage settings. Actual voice and screen-sharing
 
 - **PostgreSQL** holds server accounts, password hashes where configured, hashed session and recovery tokens, channel and group settings, profile data and recording preferences, chat and read state, pins, audit entries, file metadata and upload progress. It also stores uploaded soundboard audio and its metadata, including pending review status.
 - **`FILE_ROOT`** holds file contents, including attachments and uploaded gameplay clips. The archive’s example sets it to `data/files`. The [Linux setup guide](Host-a-Natter-server-on-Linux) puts it in `/var/lib/natter/files`.
+- **`API_TLS_DIRECTORY`** holds the private server key when the host uses Natter’s built-in HTTPS. It defaults to `data/tls`. Keep it private and back it up with the server.
 - **Chat retention** differs by conversation. General messages outside named threads and DMs expire after eight hours. Named threads remain until removed. Direct messages are retained by default. `CHAT_RETENTION_DAYS` can apply an expiry to direct messages.
 
 ## What stays on your device
 
 - The Windows client stores preferences, audio profiles, shortcuts, favourites, bookmarks and private names under `%APPDATA%\natter-public`. Saved credentials and recovery keys use Windows-protected storage. A local Natter account can keep settings and saved server credentials together and export an encrypted account backup.
 - Custom notification sounds stay in the local client. The gameplay replay buffer and voice clip history are kept in memory while active. Closing a voice clip draft without saving discards it.
+- The client stores trusted direct-IP server key fingerprints in `server-tls-pins.json` under its local data directory.
 - Saved replays stay in the local **My clips** library until you upload them. **Export**, **Save WAV** and downloads write to the location you choose. A sound added to **Soundboard** or a replay sent to **Shared clips** is copied to the server.
 - If you enable **Record voice chat with Streamlabs**, Natter saves a separate WAV for each captured speaker beside the finished recording. This is a local recording workflow.
 
@@ -33,4 +35,4 @@ The standard server routes live voice without saving a call recording. A partici
 
 To exclude your voice from individual capture in current Natter clients, turn off **Allow voice recording** in your server profile. The preference is per server and is enforced when recorded clips are submitted or approved. System audio and external recorders can still capture playback.
 
-Remote sign-in, chat, file transfers and signalling use HTTPS and WSS through the host’s TLS proxy. The voice encryption indicator in the client reports the state of your WebRTC connection to the server.
+Remote sign-in, chat, file transfers and signalling use HTTPS and WSS. The host can use a reverse proxy or [serve HTTPS directly on an IP address](Host-a-Natter-server-on-Linux#host-directly-by-ip-on-a-lan) in Natter 2.2.0 and later. On a direct connection, the client remembers the server key after you choose **Trust server**. The voice encryption indicator reports the state of your WebRTC connection to the server.

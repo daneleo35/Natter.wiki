@@ -75,6 +75,32 @@ This walkthrough uses Ubuntu 24.04 x64, PostgreSQL and systemd. Install Node.js 
 
    The response should include `"status":"ok"` and `"media":true`. Find the one-time owner setup code in the first-start journal and keep it private.
 
+## Host directly by IP on a LAN
+
+With Natter 2.2.0 or later, the server can provide HTTPS on its own. Use the IP members can reach, typically the server’s LAN address. A public IP also works when the ports are reachable from outside your network.
+
+1. Create the private key directory and open the server config.
+
+   ```sh
+   sudo install -d -o natter -g natter -m 0700 /var/lib/natter/tls
+   sudoedit /etc/natter/natter.env
+   ```
+
+2. Replace the bind settings and set `API_TLS_IP` to the address members will use. For IPv6, bind to `::` or a specific interface address and enter the reachable IPv6 address without brackets. Leave `TRUST_PROXY`, `API_PROXY_IP` and `API_PROXY_TOKEN` unset.
+
+   ```dotenv
+   API_BIND=0.0.0.0
+   API_TLS_IP=192.168.1.20
+   API_TLS_DIRECTORY=/var/lib/natter/tls
+   PORT=3090
+   MEDIA_BIND=0.0.0.0
+   MEDIA_PORT=44444
+   ```
+
+3. Allow TCP 3090 and UDP and TCP 44444 from the LAN. If you host at a public IP behind a router, forward the same ports. Keep PostgreSQL on loopback.
+4. Run `sudo systemctl restart natter` and `sudo journalctl -u natter -n 60 --no-pager`. Copy the IP printed as `Natter direct join address`. A custom API port appears after the IP.
+5. From another computer, enter that address in **Browse servers** and choose **Trust server** on the first connection. You can compare the fingerprint in the prompt with the one in the journal. Send a test message and test voice both ways. This HTTPS listener uses the Natter client for its connection check.
+
 ## Make it reachable from another network
 
 1. Point your DNS name to the host. Put an HTTPS reverse proxy with a trusted certificate in front of the API. If Caddy already owns your public web listeners, add a site like this to `/etc/caddy/Caddyfile` and run `sudo systemctl reload caddy`. Replace the example hostname. Caddy forwards WebSocket upgrades. [Caddy reverse proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
@@ -107,9 +133,9 @@ This walkthrough uses Ubuntu 24.04 x64, PostgreSQL and systemd. Install Node.js 
 
 ## Claim ownership and invite a friend
 
-1. In the Windows client, open **Browse servers** and enter the HTTPS base address. Under **Connection method**, choose **Claim server ownership**, enter your **Display name** and the journal’s owner code, and select **Claim and connect**.
+1. In the Windows client, open **Browse servers** and enter the server IP or the reverse proxy’s HTTPS address. Under **Connection method**, choose **Claim server ownership**, enter your **Display name** and the journal’s owner code, and select **Claim and connect**.
 2. Keep your recovery key private. Open **More actions → Manage virtual server** to verify you have owner access. Set up rooms and permissions in [Manage a community](Manage-a-community).
-3. Send your friend the server’s HTTPS address and any room password they need. After the owner has claimed the server, the friend can choose **Join as new member** and **Join server**. Natter does not require a member invite code. Treat a publicly reachable address as open to member registration and use channel permissions or passwords for private rooms.
+3. Send your friend the IP or HTTPS address and any room password they need. After the owner has claimed the server, the friend can choose **Join as new member** and **Join server**. Natter does not require a member invite code. Treat a publicly reachable address as open to member registration and use channel permissions or passwords for private rooms.
 
 For channel music, install FFmpeg and yt-dlp so the service can find them, set `MUSIC_ENABLED=true` in `/etc/natter/natter.env`, and restart. Client-side provider downloads also need the tools on the Windows client’s `PATH`.
 
@@ -141,11 +167,12 @@ For channel music, install FFmpeg and yt-dlp so the service can find them, set `
    sudo mv /opt/natter /opt/natter-previous
    sudo mv /opt/natter-next /opt/natter
    sudo systemctl start natter
-   curl -fsS http://127.0.0.1:3090/health
    sudo journalctl -u natter -n 30 --no-pager
    ```
 
-3. Check public reachability, voice, chat and uploads before removing the previous directory. Practise restoring the dump and file archive in a separate test instance. If a release migrates the database, restore your pre-update backup before rolling back to the previous package.
+3. Check reachability, voice, chat and uploads before removing the previous directory. For loopback HTTP or a reverse proxy, run `curl -fsS http://127.0.0.1:3090/health` too. Practise restoring the dump and file archive in a separate test instance. If a release migrates the database, restore your pre-update backup before rolling back to the previous package.
+
+For direct IP hosting, include `var/lib/natter/tls` in the file archive. Restore it with the rest of your data to keep the server key members already trust.
 
 If the owner loses access, stop Natter and run `sudo -u natter sh -c 'cd /opt/natter && node --env-file=.env server/owner.mjs recover'`. Keep the new code private, start the service again, and claim ownership before the code expires. Recovery revokes existing sessions and can require members to reconnect.
 

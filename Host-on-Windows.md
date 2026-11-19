@@ -35,7 +35,26 @@ In a second PowerShell window, check the database and media worker are ready:
 Invoke-RestMethod http://127.0.0.1:3090/health
 ```
 
-## Connect from another computer
+## Host directly by IP on a LAN
+
+With Natter 2.2.0 or later, the server can provide HTTPS on its own. Run `ipconfig` for your LAN IPv4 address. Replace `192.168.1.20` with the actual IP in `.env`. Leave `TRUST_PROXY`, `API_PROXY_IP` and `API_PROXY_TOKEN` unset.
+
+```dotenv
+API_BIND=0.0.0.0
+API_TLS_IP=192.168.1.20
+API_TLS_DIRECTORY=data/tls
+PORT=3090
+MEDIA_BIND=0.0.0.0
+MEDIA_PORT=44444
+```
+
+1. Allow TCP 3090 and UDP and TCP 44444 in Windows Defender Firewall. Limit the rules to your LAN if only local devices need access. If you advertise a public IP behind a router, forward those ports and use the public IP as `API_TLS_IP`. Keep TCP 5432 private.
+2. Press Ctrl+C in the Natter terminal and run `.\start-server.cmd` again. Share the IP printed as `Natter direct join address`. It includes the port if you changed it from 3090.
+3. In the client on another PC, enter the address in **Browse servers** and choose **Trust server** on the first connection. Compare the displayed fingerprint with the console if you need to verify the server. Send a test message and check you can hear each other both ways.
+
+Back up `data/tls` with `.env`, `data/files` and the database. The server uses that private key to renew its certificate so members can keep the same trusted key.
+
+## Connect using a domain and reverse proxy
 
 1. Point a DNS name such as `voice.example.org` to your public IP. In Windows Defender Firewall, allow inbound TCP 80 and 443 to the HTTPS proxy and UDP and TCP 44444 to the media worker. Forward the same ports to this PC if it is behind a router. Keep 3090 and 5432 private.
 2. Download [Caddy for Windows](https://caddyserver.com/download) and put `caddy.exe` in its own folder. Create a file named `Caddyfile` in that folder with the following content. Substitute your own hostname. Caddy obtains a trusted certificate and forwards HTTP and WebSocket traffic to the local API.

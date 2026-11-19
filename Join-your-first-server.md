@@ -1,4 +1,4 @@
-Ask your friend for the server’s HTTPS address, including any path after the hostname. If the voice channel has a password, ask for that too.
+Ask your friend for the server’s IP or HTTPS address, including any custom port or path they give you. If the voice channel has a password, ask for that too.
 
 ## Install and set up audio
 
@@ -11,6 +11,8 @@ Ask your friend for the server’s HTTPS address, including any path after the h
 ![The Natter audio setup window](https://officialgamershub.com/Natter/assets/audio-setup.png)
 
 ## Connect and join a channel
+
+For direct IP hosting in Natter 2.2.0 or later, type the IP into **Server address**, for example `192.168.1.20`. Natter uses HTTPS on port 3090 automatically. Include the port if your host changed it, for example `192.168.1.20:3100`. Select **Trust server** the first time you connect. You can compare the key fingerprint in the prompt with your host. Natter remembers the trusted key and blocks the connection if it changes.
 
 1. Select **Browse servers** on the welcome screen or **Connect** in the toolbar. Enter the **Server address**. A server can be reached by address even if it has no public listing.
 2. Under **Connection method**, select **Join as new member**. Enter your **Display name**, then select **Join server**. Returning members can choose a saved server and **Use saved session**, or choose **Use server credentials** if they set a username and password.
