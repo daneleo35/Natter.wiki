@@ -21,3 +21,5 @@ Ask your friend for the server’s HTTPS address, including any path after the h
 ![The server browser with a server address and display name entered](https://officialgamershub.com/Natter/assets/server-browser.png)
 
 See [Use voice, music and screen sharing](Use-voice-music-and-screen-sharing) for other channel tools.
+
+[Read this guide on the Natter website](https://officialgamershub.com/Natter/join/).

@@ -3,11 +3,12 @@
 - [Join your first server](Join-your-first-server) to set up your headset and connect to a friend.
 - [Host a Natter server on Linux](Host-a-Natter-server-on-Linux) to install the server and open it to your community.
 
-## Use Natter
+## Client guides
 
-- [Use voice, music and screen sharing](Use-voice-music-and-screen-sharing)
-- [Capture gameplay and clip a voice](Capture-gameplay-and-clip-a-voice)
-- [Edit clips and manage the soundboard](Edit-clips-and-manage-the-soundboard)
+- [Screen sharing](Screen-sharing)
+- [Gameplay clips](Gameplay-clips)
+- [Channel music](Channel-music)
+- [Voice clips and soundboard](Voice-clips-and-soundboard)
 - [Manage a community](Manage-a-community)
 - [Connections, storage and encryption](Connections-storage-and-encryption)
 
@@ -17,5 +18,5 @@
 
 - [Natter website and downloads](https://officialgamershub.com/Natter/)
 - [Host on Windows](Host-on-Windows)
-- [Use the client](Use-the-client)
+- [Host with Docker](Host-with-Docker)
 - [All setup guides on the website](https://officialgamershub.com/Natter/guides/)

@@ -1,0 +1,30 @@
+# Gameplay clips
+
+On Windows, save the last part of a game, trim it and adjust the audio tracks separately.
+
+## Set up the replay buffer
+
+1. Open **Settings → Recording** and enable **Enable gameplay clipper**. Set the replay length.
+2. Turn on **Include Natter voice chat** to save channel speakers on separate tracks. Ask before recording other people. Members can [opt out of individual recording](https://officialgamershub.com/Natter/voice-clips/#opt-out-of-individual-voice-recording).
+3. Open **Clips → Choose capture source**. Pick a game window or display, then select **Start replay buffer**. To let Natter pick up supported games automatically, enable game detection in Recording settings.
+
+![Windows gameplay clip settings in Natter](https://officialgamershub.com/Natter/assets/gameplay-settings.png)
+
+## Save a replay
+
+Wait for **Buffering** to appear in **Clips**. Select **Save replay** after the moment you want to keep. Open **My clips** to find the local recording.
+
+## Trim and mix tracks
+
+1. Select the replay and choose **Edit clip**.
+2. Set the start and end of the section to keep. Preview it and adjust or mute individual tracks.
+3. Select **Save edited copy** to keep the original and the edit.
+
+![The Natter clip editor timeline and separate audio track controls](https://officialgamershub.com/Natter/assets/gameplay-editor.png)
+
+## Export or share
+
+- **Export** saves a video with a single mixed audio track.
+- **Share to server** uploads the clip to **Shared clips** when your role has upload access.
+
+[Read this guide on the Natter website](https://officialgamershub.com/Natter/gameplay-clips/).

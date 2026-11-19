@@ -148,3 +148,5 @@ For channel music, install FFmpeg and yt-dlp so the service can find them, set `
 3. Check public reachability, voice, chat and uploads before removing the previous directory. Practise restoring the dump and file archive in a separate test instance. If a release migrates the database, restore your pre-update backup before rolling back to the previous package.
 
 If the owner loses access, stop Natter and run `sudo -u natter sh -c 'cd /opt/natter && node --env-file=.env server/owner.mjs recover'`. Keep the new code private, start the service again, and claim ownership before the code expires. Recovery revokes existing sessions and can require members to reconnect.
+
+[Read this guide on the Natter website](https://officialgamershub.com/Natter/host-linux/).
