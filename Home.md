@@ -7,6 +7,7 @@
 
 - [Host a Natter server on Linux](Host-a-Natter-server-on-Linux) to install with systemd.
 - [Host with Docker](Host-with-Docker) to run Natter with Compose.
+- [Use a domain with Caddy](Use-a-domain-with-Caddy)
 - [Host on Windows](Host-on-Windows) to use the guided setup preview or the server ZIP.
 - [Manage a community](Manage-a-community) to list your server publicly, set up roles and moderate clips.
 - [Connections, storage and encryption](Connections-storage-and-encryption) for limits, where files live and who can access voice audio.

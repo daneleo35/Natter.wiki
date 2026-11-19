@@ -1,10 +1,14 @@
-Natter Server comes as a Linux x64 archive. Start with direct IP hosting and Natter handles HTTPS. The guided installer supports Ubuntu 24.04 and 26.04. The manual walkthrough uses Ubuntu commands with PostgreSQL and systemd. If you use another distro with Docker Compose, see [Host with Docker](Host-with-Docker). Install Node.js 24 LTS, version 24.14 or newer, where the service can find it, and run `node --version`. A Node installation inside your personal shell profile is unavailable to the `natter` service. [Node.js downloads](https://nodejs.org/en/download)
+Host Natter directly by IP on Linux x64. Choose [guided setup](#direct-ip-with-guided-setup) or [manual setup](#host-directly-by-ip). For containers, see [Host with Docker](Host-with-Docker). For a domain name, see [Use a domain with Caddy](Use-a-domain-with-Caddy#linux-with-systemd).
 
 ## Direct IP with guided setup
 
-On Ubuntu 24.04 or 26.04 x64, the guided installer asks for the server name, IPv4 address and ports, downloads the current release, installs Node.js and PostgreSQL, and starts Natter as a systemd service. Choose **Ubuntu with systemd**. Setup prints the address and owner code. In **Browse servers**, enter the address and choose **Claim server ownership**. Select **Trust server** when prompted. [Ubuntu guided setup](https://officialgamershub.com/Natter/host-linux/#direct-ip-with-guided-setup)
+The guided installer supports Ubuntu 24.04 and 26.04, Debian 12 and 13, and Fedora 43, 44 and 45 on x64 with systemd. [Download the setup script](https://officialgamershub.com/Natter/setup/install-linux.sh) and run `sudo bash install-linux.sh`. Choose **2. Linux with systemd**, enter the server name and the IPv4 address players will use, then confirm the install. Natter prints a join address and the one-time owner code.
+
+On Fedora, Natter connects to PostgreSQL through the local Unix socket as the `natter` service user. If firewalld is active, [allow the ports for your network](https://officialgamershub.com/Natter/host-linux/#allow-connections).
 
 ## Host directly by IP
+
+These manual commands use Ubuntu or Debian with PostgreSQL and systemd. Install [Node.js 24 LTS](https://nodejs.org/en/download) (24.14 or newer) system-wide and check with `node --version`. On Fedora, use guided setup or Docker.
 
 1. Download the **Linux x64 server** `.tar.gz` and its `.sha256` file from the [latest release](https://github.com/daneleo35/Natter/releases/latest). Open a terminal in that directory. Replace `X.Y.Z` with the version you downloaded.
 
@@ -90,39 +94,9 @@ On Ubuntu 24.04 or 26.04 x64, the guided installer asks for the server name, IPv
 
 For channel music, install FFmpeg, ffprobe and yt-dlp where the service can find them. If you changed `MUSIC_ENABLED` to `false`, set it back to `true` in `/etc/natter/natter.env` and restart. Playback that fetches media from the desktop client also uses tools on that computer’s `PATH`.
 
-## Optional domain setup with an HTTPS proxy
-
-1. Point your DNS name to the host. Put an HTTPS reverse proxy with a trusted certificate in front of the API. Caddy is one option. If you use it, add a site like this to `/etc/caddy/Caddyfile` and run `sudo systemctl reload caddy`. Replace the example hostname. Caddy forwards WebSocket upgrades. [Caddy reverse proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
-
-   ```caddyfile
-   voice.example.org {
-       reverse_proxy 127.0.0.1:3090
-   }
-   ```
-
-2. In `/etc/natter/natter.env`, remove `API_TLS_IP`, set `API_BIND=127.0.0.1` and add `TRUST_PROXY=true` for the local proxy. Set `MEDIA_BIND=0.0.0.0` and `MEDIA_PUBLIC_ADDRESS=voice.example.org` in `/etc/natter/natter.env`, using the real media hostname or public IP. It must reach the media host directly. Run `sudo systemctl restart natter`.
-3. Allow the ports on the host firewall and any router or cloud firewall in front of it.
-
-   | Port | Use |
-   | --- | --- |
-   | TCP 443 | Public HTTPS and WSS to the reverse proxy. The Caddy example also uses TCP 80 for certificate validation and redirects. |
-   | UDP and TCP 44444 | WebRTC directly to the Natter server. Match `MEDIA_PORT` if you change it. |
-   | TCP 3090 and TCP 5432 | Internal Natter API and PostgreSQL. Keep these on loopback for this setup. |
-
-   If some networks need TURN, provision a TURN server with shared-secret authentication. Set comma-separated `TURN_URLS` and the matching `TURN_SECRET` in Natter’s `.env`. Open that TURN service’s listener and configured relay ports according to its topology.
-
-4. From a different network, run the following with your real hostname. A healthy API does not by itself test the WebRTC path.
-
-   ```sh
-   curl -fsS https://voice.example.org/health
-   curl -fsS https://voice.example.org/v1/server
-   ```
-
-   The second response should report your `HUB_NAME`. After claiming ownership, have two clients join the same channel from different networks and check that they can hear each other.
-
 ## List your server publicly
 
-To opt in, see [List your server publicly](Manage-a-community#list-your-server-publicly). If you use a reverse proxy, set its `NATTER_PUBLIC_URL` in `/etc/natter/natter.env` and restart before enabling the listing.
+To opt in, see [List your server publicly](Manage-a-community#list-your-server-publicly).
 
 ## Back up and update
 

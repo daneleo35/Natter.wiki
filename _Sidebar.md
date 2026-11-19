@@ -9,6 +9,7 @@
 - [Host a Natter server on Linux](Host-a-Natter-server-on-Linux)
 - [Host on Windows](Host-on-Windows)
 - [Host with Docker](Host-with-Docker)
+- [Use a domain with Caddy](Use-a-domain-with-Caddy)
 
 **Use the client**
 
