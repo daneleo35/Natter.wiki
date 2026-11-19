@@ -20,7 +20,9 @@ Wait for **Buffering** to appear in **Clips**. Select **Save replay** after the 
 2. Set the start and end of the section to keep. Preview it and adjust or mute individual tracks.
 3. Select **Save edited copy** to keep the original and the edit.
 
-![The Orbital Run preview above separate microphone and speaker tracks in the Natter clip editor](https://officialgamershub.com/Natter/assets/gameplay-editor.png?v=preview)
+![The Dustline Rally preview above separate microphone and speaker tracks in the Natter clip editor](https://officialgamershub.com/Natter/assets/gameplay-editor.png?v=rally)
+
+[See the same rally scene in a live share](Screen-sharing#watch-a-share).
 
 ## Export or share
 
