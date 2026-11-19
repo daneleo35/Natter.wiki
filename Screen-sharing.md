@@ -20,6 +20,6 @@ Channel voice and music have their own controls. Check what’s playing on your 
 2. Use **Fit** to see the whole picture or **Fill** to use more of the viewer. **Pop out** opens a separate window.
 3. Choose **Close view** to stop watching and stay in voice.
 
-![Watching Maya’s live share of the Orbital Run demo in Natter](https://officialgamershub.com/Natter/assets/screen-share.png)
+![Watching Maya share an orange locomotive model in Blender through Natter](https://officialgamershub.com/Natter/assets/screen-share.png?v=blender)
 
 [Read this guide on the Natter website](https://officialgamershub.com/Natter/screen-sharing/).
