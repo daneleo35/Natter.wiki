@@ -1,10 +1,10 @@
-This walkthrough uses Ubuntu 24.04 x64, PostgreSQL and systemd. Install Node.js 24 LTS, version 24.14 or newer, where the service can find it, and run `node --version`. A Node installation inside your personal shell profile is unavailable to the `natter` service. [Node.js downloads](https://nodejs.org/en/download)
+Natter Server comes as a Linux x64 archive. Start with direct IP hosting and Natter handles HTTPS. The guided installer supports Ubuntu 24.04 and 26.04. The manual walkthrough uses Ubuntu commands with PostgreSQL and systemd. If you use another distro with Docker Compose, see [Host with Docker](Host-with-Docker). Install Node.js 24 LTS, version 24.14 or newer, where the service can find it, and run `node --version`. A Node installation inside your personal shell profile is unavailable to the `natter` service. [Node.js downloads](https://nodejs.org/en/download)
 
-## Guided setup
+## Direct IP with guided setup
 
-On Ubuntu 24.04 or 26.04 x64, the guided installer asks for the server name, IPv4 address and ports, downloads the current release, installs Node.js and PostgreSQL, and starts Natter as a systemd service. Choose **Ubuntu with systemd**. Setup prints the address and owner code. [Ubuntu guided setup](https://officialgamershub.com/Natter/host-linux/#guided-setup)
+On Ubuntu 24.04 or 26.04 x64, the guided installer asks for the server name, IPv4 address and ports, downloads the current release, installs Node.js and PostgreSQL, and starts Natter as a systemd service. Choose **Ubuntu with systemd**. Setup prints the address and owner code. In **Browse servers**, enter the address and choose **Claim server ownership**. Select **Trust server** when prompted. [Ubuntu guided setup](https://officialgamershub.com/Natter/host-linux/#direct-ip-with-guided-setup)
 
-## Install the server and create its database
+## Host directly by IP
 
 1. Download the **Linux x64 server** `.tar.gz` and its `.sha256` file from the [latest release](https://github.com/daneleo35/Natter/releases/latest). Open a terminal in that directory. Replace `X.Y.Z` with the version you downloaded.
 
@@ -22,6 +22,7 @@ On Ubuntu 24.04 or 26.04 x64, the guided installer asks for the server name, IPv
    sudo adduser --system --group --home /var/lib/natter natter
    sudo install -d -m 0755 /opt/natter /etc/natter
    sudo install -d -o natter -g natter -m 0750 /var/lib/natter/files
+   sudo install -d -o natter -g natter -m 0700 /var/lib/natter/tls
    sudo tar -xzf "$archive" -C /opt/natter --strip-components=1
    sudo install -o root -g natter -m 0640 /opt/natter/server.env.example /etc/natter/natter.env
    sudo ln -s /etc/natter/natter.env /opt/natter/.env
@@ -29,17 +30,18 @@ On Ubuntu 24.04 or 26.04 x64, the guided installer asks for the server name, IPv
    sudo -u postgres createdb --owner=natter natter
    ```
 
-3. Open `sudoedit /etc/natter/natter.env`. Set the database password you just chose, URL-encoding any special characters. `HUB_NAME` controls the name in the server browser and inside the client.
+3. Open `sudoedit /etc/natter/natter.env`. Set the database password you just chose, URL-encoding any special characters. `HUB_NAME` controls the name in the server browser and inside the client. Replace `192.168.1.20` with the LAN or public IP players will use. For IPv6, set both bind addresses to `::` and enter your IPv6 address in `API_TLS_IP` without brackets.
 
    ```dotenv
    NODE_ENV=production
    HUB_NAME="Friday Crew"
    DATABASE_URL=postgresql://natter:YOUR_URL_ENCODED_PASSWORD@127.0.0.1:5432/natter
    FILE_ROOT=/var/lib/natter/files
-   API_BIND=127.0.0.1
+   API_BIND=0.0.0.0
+   API_TLS_IP=192.168.1.20
+   API_TLS_DIRECTORY=/var/lib/natter/tls
    PORT=3090
-   TRUST_PROXY=true
-   MEDIA_BIND=127.0.0.1
+   MEDIA_BIND=0.0.0.0
    MEDIA_PORT=44444
    MUSIC_ENABLED=false
    ```
@@ -67,47 +69,30 @@ On Ubuntu 24.04 or 26.04 x64, the guided installer asks for the server name, IPv
    WantedBy=multi-user.target
    ```
 
-2. Start it and check the health endpoint.
+2. Start Natter and check the journal.
 
    ```sh
    sudo systemctl daemon-reload
    sudo systemctl enable --now natter
    sudo systemctl status natter --no-pager
-   curl -fsS http://127.0.0.1:3090/health
    sudo journalctl -u natter -n 60 --no-pager
    ```
 
-   The response should include `"status":"ok"` and `"media":true`. Find the one-time owner setup code in the first-start journal and keep it private.
+   Find the one-time owner code and `Natter direct join address` in the journal. Keep the code private and share the address with players. If you changed the HTTPS port from 3090, the address includes the port.
 
-## Host directly by IP on a LAN
+3. Allow TCP **3090** and TCP and UDP **44444** in the firewall. Limit access to your LAN if all players are local. For internet hosting behind a router, forward the same ports. Keep PostgreSQL on TCP **5432** private.
 
-Natter can provide HTTPS on its own. Use the IP members can reach, typically the server’s LAN address. A public IP also works when the ports are reachable from outside your network.
+## Claim ownership and invite a friend
 
-1. Create the private key directory and open the server config.
+1. Open **Browse servers** in Natter and enter the join address from the journal. Under **Connection method**, choose **Claim server ownership**, enter your **Display name** and the journal’s owner code, and select **Claim and connect**. Choose **Trust server** when prompted. Compare the fingerprint with the journal.
+2. Keep your recovery key private. Open **More actions → Manage virtual server** to verify you have owner access. Set up rooms and permissions in [Manage a community](Manage-a-community).
+3. Send your friend the join address and any room password they need. After the owner has claimed the server, the friend can choose **Join as new member** and **Join server**. Natter does not require a member invite code. Send a test message and check that you can hear each other both ways. Treat a publicly reachable address as open to member registration and use channel permissions or passwords for private rooms.
 
-   ```sh
-   sudo install -d -o natter -g natter -m 0700 /var/lib/natter/tls
-   sudoedit /etc/natter/natter.env
-   ```
+For channel music, install FFmpeg, ffprobe and yt-dlp where the service can find them. If you changed `MUSIC_ENABLED` to `false`, set it back to `true` in `/etc/natter/natter.env` and restart. Playback that fetches media from the desktop client also uses tools on that computer’s `PATH`.
 
-2. Replace the bind settings and set `API_TLS_IP` to the address members will use. For IPv6, bind to `::` or a specific interface address and enter the reachable IPv6 address without brackets. Leave `TRUST_PROXY`, `API_PROXY_IP` and `API_PROXY_TOKEN` unset.
+## Optional domain setup with an HTTPS proxy
 
-   ```dotenv
-   API_BIND=0.0.0.0
-   API_TLS_IP=192.168.1.20
-   API_TLS_DIRECTORY=/var/lib/natter/tls
-   PORT=3090
-   MEDIA_BIND=0.0.0.0
-   MEDIA_PORT=44444
-   ```
-
-3. Allow TCP 3090 and UDP and TCP 44444 from the LAN. If you host at a public IP behind a router, forward the same ports. Keep PostgreSQL on loopback.
-4. Run `sudo systemctl restart natter` and `sudo journalctl -u natter -n 60 --no-pager`. Copy the IP printed as `Natter direct join address`. A custom API port appears after the IP.
-5. From another computer, enter that address in **Browse servers** and choose **Trust server** on the first connection. You can compare the fingerprint in the prompt with the one in the journal. Send a test message and test voice both ways. This HTTPS listener uses the Natter client for its connection check.
-
-## Make it reachable from another network
-
-1. Point your DNS name to the host. Put an HTTPS reverse proxy with a trusted certificate in front of the API. If Caddy already owns your public web listeners, add a site like this to `/etc/caddy/Caddyfile` and run `sudo systemctl reload caddy`. Replace the example hostname. Caddy forwards WebSocket upgrades. [Caddy reverse proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
+1. Point your DNS name to the host. Put an HTTPS reverse proxy with a trusted certificate in front of the API. Caddy is one option. If you use it, add a site like this to `/etc/caddy/Caddyfile` and run `sudo systemctl reload caddy`. Replace the example hostname. Caddy forwards WebSocket upgrades. [Caddy reverse proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
 
    ```caddyfile
    voice.example.org {
@@ -115,7 +100,7 @@ Natter can provide HTTPS on its own. Use the IP members can reach, typically the
    }
    ```
 
-2. Set `MEDIA_BIND=0.0.0.0` and `MEDIA_PUBLIC_ADDRESS=voice.example.org` in `/etc/natter/natter.env`, using the real media hostname or public IP. It must reach the media host directly. Run `sudo systemctl restart natter`.
+2. In `/etc/natter/natter.env`, remove `API_TLS_IP`, set `API_BIND=127.0.0.1` and add `TRUST_PROXY=true` for the local proxy. Set `MEDIA_BIND=0.0.0.0` and `MEDIA_PUBLIC_ADDRESS=voice.example.org` in `/etc/natter/natter.env`, using the real media hostname or public IP. It must reach the media host directly. Run `sudo systemctl restart natter`.
 3. Allow the ports on the host firewall and any router or cloud firewall in front of it.
 
    | Port | Use |
@@ -134,14 +119,6 @@ Natter can provide HTTPS on its own. Use the IP members can reach, typically the
    ```
 
    The second response should report your `HUB_NAME`. After claiming ownership, have two clients join the same channel from different networks and check that they can hear each other.
-
-## Claim ownership and invite a friend
-
-1. Open **Browse servers** in Natter and enter the server IP or the reverse proxy’s HTTPS address. Under **Connection method**, choose **Claim server ownership**, enter your **Display name** and the journal’s owner code, and select **Claim and connect**.
-2. Keep your recovery key private. Open **More actions → Manage virtual server** to verify you have owner access. Set up rooms and permissions in [Manage a community](Manage-a-community).
-3. Send your friend the IP or HTTPS address and any room password they need. After the owner has claimed the server, the friend can choose **Join as new member** and **Join server**. Natter does not require a member invite code. Treat a publicly reachable address as open to member registration and use channel permissions or passwords for private rooms.
-
-For channel music, install FFmpeg, ffprobe and yt-dlp where the service can find them. If you changed `MUSIC_ENABLED` to `false`, set it back to `true` in `/etc/natter/natter.env` and restart. Playback that fetches media from the desktop client also uses tools on that computer’s `PATH`.
 
 ## List your server publicly
 

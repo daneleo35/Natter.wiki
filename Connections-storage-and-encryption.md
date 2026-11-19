@@ -35,4 +35,4 @@ The standard server routes live voice without saving a call recording. A partici
 
 To exclude your voice from individual capture in current Natter clients, turn off **Allow voice recording** in your server profile. The preference is per server and is enforced when recorded clips are submitted or approved. System audio and external recorders can still capture playback.
 
-Remote sign-in, chat, file transfers and signalling use HTTPS and WSS. The host can use a reverse proxy or [serve HTTPS directly on an IP address](Host-a-Natter-server-on-Linux#host-directly-by-ip-on-a-lan). On a direct IP connection, the client remembers the server key after you choose **Trust server**. The voice encryption indicator reports the state of your WebRTC connection to the server.
+Remote sign-in, chat, file transfers and signalling use HTTPS and WSS. The host can use a reverse proxy or [serve HTTPS directly on an IP address](Host-a-Natter-server-on-Linux#host-directly-by-ip). On a direct IP connection, the client remembers the server key after you choose **Trust server**. The voice encryption indicator reports the state of your WebRTC connection to the server.
