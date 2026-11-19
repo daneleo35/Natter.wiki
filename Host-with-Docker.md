@@ -6,6 +6,8 @@ Run Natter, PostgreSQL and Caddy on a Linux x64 host using Docker Compose. This 
 
 Choose **Docker Compose** in the Ubuntu installer for a server reachable by IP. Setup installs Docker and Compose if needed, creates the database, starts Natter and prints the owner code. The manual steps below use a domain and Caddy. [Docker guided setup](https://officialgamershub.com/Natter/host-docker/#guided-setup)
 
+To [list the server publicly](Manage-a-community#list-your-server-publicly), enable **Public server** in Natter. For the manual Caddy setup, set `NATTER_PUBLIC_URL` under the Compose `app` service’s `environment` to your HTTPS address and run `docker compose up -d` first.
+
 ## Prepare the host
 
 - Install [Docker Engine and the Compose plugin](https://docs.docker.com/engine/install/ubuntu/) for your Linux host. Check with `docker compose version`. Install `curl` and `openssl` if they’re missing.

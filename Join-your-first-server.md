@@ -12,6 +12,8 @@ Ask your friend for the server’s IP or HTTPS address, including any custom por
 
 ## Connect and join a channel
 
+In Natter 2.3.0 or later, you can choose a community under **Public servers** in **Browse servers**. For an unlisted server, enter the address the host gave you.
+
 For direct IP hosting in Natter 2.2.0 or later, type the IP into **Server address**, for example `192.168.1.20`. Natter uses HTTPS on port 3090 automatically. Include the port if your host changed it, for example `192.168.1.20:3100`. Select **Trust server** the first time you connect. You can compare the key fingerprint in the prompt with your host. Natter remembers the trusted key and blocks the connection if it changes.
 
 1. Select **Browse servers** on the welcome screen or **Connect** in the toolbar. Enter the **Server address**. A server can be reached by address even if it has no public listing.

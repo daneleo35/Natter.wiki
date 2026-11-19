@@ -143,6 +143,10 @@ With Natter 2.2.0 or later, the server can provide HTTPS on its own. Use the IP 
 
 For channel music, install FFmpeg and yt-dlp so the service can find them, set `MUSIC_ENABLED=true` in `/etc/natter/natter.env`, and restart. Client-side provider downloads also need the tools on the Windows client’s `PATH`.
 
+## List your server publicly
+
+For public listing in Natter 2.3.0 or later, see [List your server publicly](Manage-a-community#list-your-server-publicly). If you use a reverse proxy, set its `NATTER_PUBLIC_URL` in `/etc/natter/natter.env` and restart before enabling the listing.
+
 ## Back up and update
 
 1. Stop Natter while copying the database, file contents and config, and store the result in a private off-host location. The config contains the database password. These paths assume the setup above.

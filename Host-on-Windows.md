@@ -6,6 +6,8 @@ Set up a Natter server on a Windows x64 PC. The manual steps below use the stand
 
 Open the Windows setup preview and enter the server name, IPv4 address and ports. It sets up Node.js and PostgreSQL, starts Natter and prints the owner code. [Windows guided setup](https://officialgamershub.com/Natter/host-windows/#guided-setup)
 
+When the server is reachable from the internet, you can [list it publicly from Natter](Manage-a-community#list-your-server-publicly).
+
 ## Install the server and database
 
 1. Install [Node.js 24 LTS](https://nodejs.org/en/download) (24.14 or later) and [PostgreSQL](https://www.postgresql.org/download/windows/). Keep PostgreSQL on this computer and use its default port, TCP 5432.

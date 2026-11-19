@@ -1,3 +1,11 @@
+## List your server publicly
+
+1. Update the client and server to Natter 2.3.0 or later. Sign in as the server owner and open **Manage virtual server → Host**.
+2. Tick **Public server** and select **Apply**. The directory publishes your server name and address once it can reach your server over HTTPS. Players can then select it under **Public servers** in **Browse servers**.
+3. To unlist, clear **Public server** and choose **Apply**. Offline servers expire after three minutes. People who already have the address can still connect directly.
+
+With built-in HTTPS, Natter detects the public IP. If you host behind a router, forward the HTTPS port and the TCP and UDP media port. Set `NATTER_DIRECTORY_PORT` if the external HTTPS port differs from `PORT`. For a reverse proxy, set `NATTER_PUBLIC_URL` to the HTTPS base address the players use. Its DNS record must resolve directly to the publishing host. Restart Natter after changing either setting.
+
 ## Set up channels
 
 1. Right-click the server header and select **Create channel**. Enter its name, choose **Permanent** or **Temporary**, set the **Participant limit**, and select **Save channel**. Channel creation and editing require the corresponding channel permissions.
