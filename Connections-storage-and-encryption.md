@@ -1,0 +1,34 @@
+## Connections and configurable limits
+
+Natter enforces a limit per running server. The default is **200 simultaneous clients**. A host with **Edit virtual server settings** can open **Manage virtual server → Access** and set **Maximum clients** from **1 to 1,000**. The upper bound of **1,000** is enforced by the software. This counts connected accounts across all rooms, including connected users outside a channel. One account has one live connection. Changes to the server limit apply to new connections.
+
+| Setting | Default and range |
+| --- | --- |
+| **Reserved slots** | 0 by default. Set a number lower than **Maximum clients**. Members with **Use reserved slots** can connect into capacity held for them. |
+| Channel **Participant limit** | 32 for a new channel. Set 1–200 per channel in **Edit channel**. |
+| Simultaneous screen shares | 3 per channel by default. The host can set `SHARE_LIMIT` in the server’s `.env`. |
+| Files | `FILE_QUOTA_BYTES` defaults to 5 GiB and `MAX_FILE_BYTES` defaults to 100 MiB. These are separate from the shared-clip and soundboard limits. |
+| **Manage virtual server → Storage** | Shared clips default to 500 items and 512 MiB. The soundboard defaults to 120 items and 128 MiB. Set each item and storage limit separately. A zero limit pauses uploads for that library. |
+
+These values are admission and storage settings. Actual voice and screen-sharing capacity also depends on host bandwidth and hardware.
+
+## What your host stores
+
+- **PostgreSQL** holds server accounts, password hashes where configured, hashed session and recovery tokens, channel and group settings, profile data, chat and read state, pins, audit entries, file metadata and upload progress. It also stores uploaded soundboard audio and its metadata.
+- **`FILE_ROOT`** holds file contents, including attachments and uploaded gameplay clips. The archive’s example sets it to `data/files`. The [Linux setup guide](Host-a-Natter-server-on-Linux) puts it in `/var/lib/natter/files`.
+- **Chat retention** differs by conversation. General messages outside named threads and DMs expire after eight hours. Named threads remain until removed. Direct messages are retained by default. `CHAT_RETENTION_DAYS` can apply an expiry to direct messages.
+
+## What stays on your device
+
+- The Windows client stores preferences, audio profiles, shortcuts, favourites, bookmarks and private names under `%APPDATA%\natter-public`. Saved credentials and recovery keys use Windows-protected storage. A local Natter account can keep settings and saved server credentials together and export an encrypted account backup.
+- Custom notification sounds stay in the local client. The gameplay replay buffer and voice clip history are kept in memory while active. Closing a voice clip draft without saving discards it.
+- Saved replays stay in the local **My clips** library until you upload them. **Export**, **Save WAV** and downloads write to the location you choose. A sound added to **Soundboard** or a replay sent to **Shared clips** is copied to the server.
+- If you enable **Record voice chat with Streamlabs**, Natter saves a separate WAV for each captured speaker beside the finished recording. This is a local recording workflow.
+
+## How voice is encrypted
+
+Natter uses WebRTC DTLS-SRTP between each client and the server for voice, whispers and screen-sharing media. The server runs a selective forwarding unit. It terminates each encrypted transport, can access the media, and sends it over a separate encrypted transport to each recipient. Other people on the network cannot read that media from the transport alone. The host can access the audio passing through the server.
+
+The standard server routes live voice without saving a call recording. A participant can record audio their client can receive with the clipping tools. Saved clips and exported files have their own storage rules described above.
+
+Remote sign-in, chat, file transfers and signalling use HTTPS and WSS through the host’s TLS proxy. The voice encryption indicator in the client reports the state of your WebRTC connection to the server.
