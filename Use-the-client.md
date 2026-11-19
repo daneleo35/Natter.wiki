@@ -6,6 +6,8 @@ Join a voice channel first. If a tool is missing or disabled, ask the host wheth
 
 Open **Music and Video** in the toolbar. Paste a supported link in the queue form, then select **Add to queue**. Check **Now playing** and use **Your music volume** to set your own level. The host must enable music and install FFmpeg and yt-dlp for provider links. The channel’s permissions control who can queue or manage tracks.
 
+![The link field, Add to queue button and personal music volume in Game Night](https://officialgamershub.com/Natter/assets/music-controls.png)
+
 ## Share your screen
 
 Open **Screen Share**, select **Share screen** and pick a window or display. Choose the quality and select **Start sharing**. Other members can select **Live** next to your name. Select **Stop sharing** when you’re finished. The Windows client can share system audio from a display when the channel allows it. Channel voice and channel music continue separately.
@@ -25,7 +27,7 @@ Ask the people in the channel before recording. In **Settings → Recording**, t
 2. Drag the waveform selection or set **Start (s)** and **End (s)**. Preview the selection, then use **Keep selection** to trim away the rest.
 3. As the server owner, select **Save to Soundboard** in a channel where soundboard use and uploads are allowed. Find the new sound and use **Play** to play it in the current channel. Other members can use **Save WAV**. A member with upload permission can add the WAV using **Add sound**.
 
-
+![The Edit voice clip dialog showing the speaker and waveform controls](https://officialgamershub.com/Natter/assets/voice-editor.png)
 
 To add an audio file you already have, use **Soundboard → Add sound**. The upload accepts a clip up to 20 seconds and 10 MB before conversion.
 
