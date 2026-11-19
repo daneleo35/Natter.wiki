@@ -37,10 +37,23 @@ Invoke-RestMethod http://127.0.0.1:3090/health
 
 ## Connect from another computer
 
-1. Set up a DNS name such as `voice.example.org` and an HTTPS reverse proxy with a trusted certificate. Forward HTTP and WebSocket requests to `127.0.0.1:3090`. Use the [HTTPS example in the Linux guide](https://officialgamershub.com/Natter/host-linux/#put-the-server-online) as a reference for the proxy’s forwarding and headers.
-2. In `.env`, add `TRUST_PROXY=true` for the local reverse proxy. Set `MEDIA_BIND=0.0.0.0` and `MEDIA_PUBLIC_ADDRESS` to the IP address or DNS name that your friends’ clients can reach. Restart the server with Ctrl+C and `.\start-server.cmd`.
-3. Allow inbound TCP 443 to the proxy and UDP and TCP 44444 to the media worker. If you use a router, forward those same ports to this PC. Keep 3090 and 5432 private. The HTTPS address must be reachable from the second computer.
-4. On the second PC, enter the HTTPS address in **Browse servers**, pick a different display name and join the same voice channel. Send a message and check you can hear each other both ways.
+1. Point a DNS name such as `voice.example.org` to your public IP. In Windows Defender Firewall, allow inbound TCP 80 and 443 to the HTTPS proxy and UDP and TCP 44444 to the media worker. Forward the same ports to this PC if it is behind a router. Keep 3090 and 5432 private.
+2. Download [Caddy for Windows](https://caddyserver.com/download) and put `caddy.exe` in its own folder. Create a file named `Caddyfile` in that folder with the following content. Substitute your own hostname. Caddy obtains a trusted certificate and forwards HTTP and WebSocket traffic to the local API.
+
+```caddyfile
+voice.example.org {
+    reverse_proxy 127.0.0.1:3090
+}
+```
+
+3. Open PowerShell in the Caddy folder, run the command below and leave that window open.
+
+```powershell
+.\caddy.exe run --config .\Caddyfile --adapter caddyfile
+```
+
+4. In Natter’s `.env`, add `TRUST_PROXY=true` for the local proxy. Set `MEDIA_BIND=0.0.0.0` and `MEDIA_PUBLIC_ADDRESS` to the IP address or DNS name your friends can reach. Restart Natter with Ctrl+C and `.\start-server.cmd` in the server terminal.
+5. On the second PC, enter the HTTPS address in **Browse servers**, pick a different display name and join the same voice channel. Send a message and check you can hear each other both ways.
 
 If you lose access to the owner profile, stop the server and run `node --env-file=.env server/owner.mjs recover` from the server folder. Use the new code to reclaim ownership.
 
