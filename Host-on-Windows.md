@@ -1,6 +1,10 @@
 # Host on Windows
 
-This guide uses the **Windows x64 server ZIP**. You’ll install it by extracting it to a folder and running the included launcher.
+Set up a Natter server on a Windows x64 PC. The manual steps below use the standalone server ZIP.
+
+## Guided setup
+
+Open the Windows setup preview and enter the server name, IPv4 address and ports. It sets up Node.js and PostgreSQL, starts Natter and prints the owner code. [Windows guided setup](https://officialgamershub.com/Natter/host-windows/#guided-setup)
 
 ## Install the server and database
 

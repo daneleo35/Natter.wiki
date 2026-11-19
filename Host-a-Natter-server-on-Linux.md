@@ -1,5 +1,9 @@
 This walkthrough uses Ubuntu 24.04 x64, PostgreSQL and systemd. Install Node.js 24 LTS, version 24.14 or newer, where the service can find it, and run `node --version`. A Node installation inside your personal shell profile is unavailable to the `natter` service. [Node.js downloads](https://nodejs.org/en/download)
 
+## Guided setup
+
+On Ubuntu 24.04 or 26.04 x64, the guided installer asks for the server name, IPv4 address and ports, downloads the current release, installs Node.js and PostgreSQL, and starts Natter as a systemd service. Choose **Ubuntu with systemd**. Setup prints the address and owner code. [Ubuntu guided setup](https://officialgamershub.com/Natter/host-linux/#guided-setup)
+
 ## Install the server and create its database
 
 1. Download the **Linux x64 server** `.tar.gz` and its `.sha256` file from the [latest release](https://github.com/daneleo35/Natter/releases/latest). Open a terminal in that directory. Replace `X.Y.Z` with the version you downloaded.
