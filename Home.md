@@ -12,3 +12,10 @@
 - [Connections, storage and encryption](Connections-storage-and-encryption)
 
 [Download Natter](https://github.com/daneleo35/Natter/releases/latest)
+
+## Website and setup guides
+
+- [Natter website and downloads](https://officialgamershub.com/Natter/)
+- [Host on Windows](Host-on-Windows)
+- [Use the client](Use-the-client)
+- [All setup guides on the website](https://officialgamershub.com/Natter/guides/)
