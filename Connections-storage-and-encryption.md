@@ -25,7 +25,6 @@ These values are admission and storage settings. Actual voice and screen-sharing
 - Custom notification sounds stay in the local client. The gameplay replay buffer and voice clip history are kept in memory while active. Closing a voice clip draft without saving discards it.
 - The client stores trusted direct-IP server key fingerprints in `server-tls-pins.json` under its local data directory.
 - Saved replays stay in the local **My clips** library until you upload them. **Export**, **Save WAV** and downloads write to the location you choose. A sound added to **Soundboard** or a replay sent to **Shared clips** is copied to the server.
-- On Windows, **Record voice chat with Streamlabs** can save a separate WAV for each captured speaker beside the finished recording. This is a local recording workflow.
 
 ## How voice is encrypted
 

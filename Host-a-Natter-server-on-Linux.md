@@ -2,7 +2,7 @@ Host Natter directly by IP on Linux x64. Choose [guided setup](#direct-ip-with-g
 
 ## Direct IP with guided setup
 
-The guided installer supports Ubuntu 24.04 and 26.04, Debian 12 and 13, and Fedora 43, 44 and 45 on x64 with systemd. [Download the setup script](https://officialgamershub.com/Natter/setup/install-linux.sh) and run `sudo bash install-linux.sh`. Choose **2. Linux with systemd**, enter the server name and the IPv4 address players will use, then confirm the install. Natter prints a join address and the one-time owner code.
+The guided installer supports Ubuntu 24.04 and 26.04, Debian 12 and 13, and Fedora 43, 44 and 45 on x64 with systemd. [Download the Linux setup bundle](https://github.com/daneleo35/Natter/releases/latest/download/Natter-Server-Setup-linux-x64.tar.gz), extract it, and open a terminal in the extracted `Natter-Server-Setup-linux` directory. Run `sudo bash install-linux.sh`. Choose **2. Linux with systemd**, enter the server name and the IPv4 address players will use, then confirm the install. Natter prints a join address and the one-time owner code.
 
 On Fedora, Natter connects to PostgreSQL through the local Unix socket as the `natter` service user. If firewalld is active, [allow the ports for your network](https://officialgamershub.com/Natter/host-linux/#allow-connections).
 
@@ -99,6 +99,8 @@ For channel music, install FFmpeg, ffprobe and yt-dlp where the service can find
 To opt in, see [List your server publicly](Manage-a-community#list-your-server-publicly).
 
 ## Back up and update
+
+On a guided host running 3.0 or later, use the [owner update controls](Update-a-Natter-server). Use the manual procedure below for the first upgrade from 2.4.
 
 1. Stop Natter while copying the database, file contents and config, and store the result in a private off-host location. The config contains the database password. These paths assume the setup above.
 

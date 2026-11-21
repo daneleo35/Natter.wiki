@@ -1,14 +1,16 @@
 ## Start here
 
 - [Join your first server](Join-your-first-server) to install the Windows or Ubuntu client, set up your headset and connect to a friend.
+- [Install and build plugins](Install-and-build-plugins)
 - [Download Natter](https://github.com/daneleo35/Natter/releases/latest) to get the current clients and server packages.
 
 ## Host a server
 
 - [Host a Natter server on Linux](Host-a-Natter-server-on-Linux) to install with systemd.
 - [Host with Docker](Host-with-Docker) to run Natter with Compose.
+- [Update a Natter server](Update-a-Natter-server)
 - [Use a domain with Caddy](Use-a-domain-with-Caddy)
-- [Host on Windows](Host-on-Windows) to use the guided setup preview or the server ZIP.
+- [Host on Windows](Host-on-Windows) to use the guided setup or the server ZIP.
 - [Manage a community](Manage-a-community) to list your server publicly, set up roles and moderate clips.
 - [Connections, storage and encryption](Connections-storage-and-encryption) for limits, where files live and who can access voice audio.
 

@@ -8,7 +8,7 @@ Caddy is optional. For a hostname and an automatically managed HTTPS certificate
 
 The guided installer supports Ubuntu 24.04 and 26.04, Debian 12 and 13, and Fedora 43, 44 and 45 on x64 with systemd. On Debian 12, install [Docker Engine with the Compose and Buildx plugins](https://docs.docker.com/engine/install/debian/) first. On the other listed distros, setup can install the Docker packages for you.
 
-[Download the setup script](https://officialgamershub.com/Natter/setup/install-linux.sh) and run it from your download folder.
+[Download the Linux setup bundle](https://github.com/daneleo35/Natter/releases/latest/download/Natter-Server-Setup-linux-x64.tar.gz), extract it, and open a terminal in the extracted `Natter-Server-Setup-linux` directory.
 
 ```sh
 sudo bash install-linux.sh
@@ -91,6 +91,8 @@ docker compose start app
 Check each archive and keep the private TLS key with the backup so the restored server uses the same key your members already trust.
 
 ## Update direct IP hosting
+
+On a guided host running 3.0 or later, use the [owner update controls](Update-a-Natter-server). Use the manual procedure below for the first upgrade from 2.4.
 
 Back up first. Download the new Linux server archive and its SHA-256 from the [current GitHub release](https://github.com/daneleo35/Natter/releases/latest). Place both beside `compose.yaml`. For guided setup, use a root shell in `/opt/natter-docker`. Replace `VERSION` with the downloaded version and verify the archive from that directory.
 

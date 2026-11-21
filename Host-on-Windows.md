@@ -6,9 +6,7 @@ For a domain name, see [Use a domain with Caddy](https://officialgamershub.com/N
 
 ## Direct IP with guided setup
 
-The Windows guided installer is in preview.
-
-1. Download and open [Natter Server Setup for Windows](https://officialgamershub.com/Natter/setup/Natter-Server-Setup-win-x64.exe). Approve the Windows administrator prompt.
+1. Download and open [Natter Server Setup for Windows](https://github.com/daneleo35/Natter/releases/latest/download/Natter-Server-Setup-win-x64.exe). Approve the Windows administrator prompt.
 2. Enter a server name and the IPv4 address members will use. Press Enter to keep the suggested ports. For members on your own network, keep the **lan** firewall setting. Choose **internet** if you want Windows to accept connections from outside your LAN.
 3. Type **yes**. Setup downloads Natter, installs its own Node.js and PostgreSQL runtimes, adds the Windows scheduled task, and starts the server. Windows starts Natter again after reboot.
 4. Enter the IP printed by setup in **Browse servers**. Under **Connection method**, choose **Claim server ownership** and enter the one-time code from the setup window. Select **Claim and connect**, then choose **Trust server** when prompted.
@@ -77,6 +75,8 @@ Run this from the extracted server folder and leave the terminal open.
 To list an internet-reachable server, sign in as its owner and open **Manage virtual server → Host**. Tick **Public server** and choose **Apply**. The directory detects the public IP for built-in HTTPS. Check the **Host** tab for the result. Clear the option and apply to remove the listing.
 
 ## Back up and update the server
+
+On a guided host running 3.0 or later, use the [owner update controls](Update-a-Natter-server). Use the manual procedure below for the first upgrade from 2.4.
 
 1. Stop the manual server with Ctrl+C, or stop the `NatterServer` scheduled task for guided setup. Keep PostgreSQL running while you use `pg_dump` to make a backup of the `natter` database. The guided installer puts `pg_dump.exe` under `%ProgramFiles%\Natter Server\postgres\bin` and keeps a PostgreSQL password file at `%ProgramData%\Natter Server\admin\pgpass.conf`. In an administrator PowerShell, set `PGPASSFILE` to that path and connect as `postgres` at `127.0.0.1:5442`.
 2. Copy the config, uploads and TLS directory to the backup. For the manual ZIP, these are `.env`, `data/files` and `data/tls` by default. For guided setup, copy `server.env`, `files` and `tls` under `%ProgramData%\Natter Server`. Keep the backup private.

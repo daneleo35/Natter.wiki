@@ -2,6 +2,7 @@
 
 - [Wiki home](Home)
 - [Join your first server](Join-your-first-server)
+- [Install and build plugins](Install-and-build-plugins)
 - [Download Natter](https://github.com/daneleo35/Natter/releases/latest)
 
 **Host a server**
@@ -9,6 +10,7 @@
 - [Host a Natter server on Linux](Host-a-Natter-server-on-Linux)
 - [Host on Windows](Host-on-Windows)
 - [Host with Docker](Host-with-Docker)
+- [Update a Natter server](Update-a-Natter-server)
 - [Use a domain with Caddy](Use-a-domain-with-Caddy)
 
 **Use the client**
