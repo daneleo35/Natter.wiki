@@ -2,10 +2,10 @@ Ask your friend for the server’s IP or HTTPS address, including any custom por
 
 ## Install and set up audio
 
-1. Download the client from the [latest release](https://github.com/daneleo35/Natter/releases/latest). On Windows x64, run the installer and open **Natter** from Start. On Ubuntu x64, download the DEB and run this in the download directory, substituting the actual filename. Open **Natter** from Applications.
+1. Download the client from the [latest release](https://github.com/daneleo35/Natter/releases/latest). On Windows x64, run the installer and open **Natter** from Start. On Ubuntu x64, download the DEB and open a terminal in the folder where you saved it. Replace `X.Y.Z` with the version in the downloaded filename. After installation, open **Natter** from Applications.
 
    ```sh
-   sudo apt install ./Natter-2.4.0-linux-x64.deb
+   sudo apt install ./Natter-X.Y.Z-linux-x64.deb
    ```
 
 2. In the first-run wizard, select **Get started**. Under **Microphone & audio**, choose your **Microphone** and **Headphones or speakers** from the device lists.

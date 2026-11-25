@@ -14,6 +14,19 @@ With built-in HTTPS, Natter detects the public IP. If you host behind a router, 
 2. Right-click a channel and use **Edit channel** to change its topic, description, icon, voice profile or password. To restrict entry to particular people or groups, choose **Selected accounts and groups** in the access settings and fill in the allowed members and groups. Use channel permissions to control who can see, join, hear, or speak in each room.
 3. With the right permissions, drag a channel onto another to nest it, or drag to its upper or lower edge to reorder it. Right-click a permanent channel and choose **Make default join channel**, or use **More actions → Administration → Defaults** to choose the default and AFK rooms.
 
+## Choose who can read and reply to a thread
+
+1. Open chat, select **Channel** or **Server**, and choose **New thread** (the plus beside **Conversations**). Enter a **Thread title**.
+2. Under **Can open and read**, leave **Everyone with access to this chat** checked for an open conversation. To restrict it, clear the checkbox and select the users or groups who should see the thread.
+3. Under **Can reply**, leave **Everyone who can read this thread** checked for a discussion. To limit posting, clear the checkbox and select the users or groups who should be able to reply. A selected writer also needs read access. For a read-only announcement, leave the reply list empty. The author and people with **Manage thread access** can still reply.
+4. Choose **Create thread**. To change either list later, open the thread and choose **Thread access** (the lock in the header), then **Save changes**. The author and thread managers can change access while they still have permission to use the underlying chat.
+
+New images uploaded inside a restricted thread follow the thread’s access rules. Files previously shared in channel or server storage retain their original permissions.
+
+## Mention a person or group
+
+Type `@` followed by part of a name in the message box. Click a suggestion or use the arrow keys and press **Enter** or **Tab** to select it. Finish the message and send it. Natter highlights the message for the named person or group members who can read the conversation. Mentioning a group does not grant thread access. Direct messages offer the two conversation participants.
+
 ## Give people the right access
 
 1. Open **More actions → Administration → Groups**. Select an existing group, or choose **New group** to create one if you can manage groups. Group rank controls whom members can manage and which groups they can assign.
