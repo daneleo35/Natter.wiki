@@ -26,4 +26,4 @@ Older replays with one **Voice chat** track can adjust that track as a whole. Re
 
 For local playback preferences, use **Settings → Soundboard** to pick **Effects output** and set **Effects volume**, or use **Effects** to mute the soundboard.
 
-Natter ships with no notification sounds. To add your own cue, open **Settings → Notifications → Notification sounds** and select **Choose file** next to **Channel join**, **Channel leave**, or another event. Select **Preview** to hear it and **Remove** to clear it. Notification files stay on your device.
+To replace a Natter default cue, open **Settings → Notifications → Notification sounds** and select **Choose file** next to **Channel join**, **Channel leave**, or another event. Select **Preview** to hear it. **Remove** clears your custom file and restores the selected sound pack’s cue or the Natter default. Custom files stay on your device. Set **Notification volume** to zero to silence these cues.
