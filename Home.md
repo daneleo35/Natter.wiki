@@ -12,6 +12,7 @@
 - [Use a domain with Caddy](Use-a-domain-with-Caddy)
 - [Host on Windows](Host-on-Windows) to use the guided setup or the server ZIP.
 - [Manage a community](Manage-a-community) to list your server publicly, set up roles and moderate clips.
+- [Channel administration](Channel-administration) to delegate rooms, inspect permissions and review a batch before saving.
 - [Connections, storage and encryption](Connections-storage-and-encryption) for limits, where files live and who can access voice audio.
 
 ## Use the client

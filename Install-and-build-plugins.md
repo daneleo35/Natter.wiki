@@ -19,3 +19,7 @@ node build.cjs inspect my-starter.natter
 ```
 
 Keep `api.min` and `api.max` set to `1`. To install your own project alongside the example, give it a different manifest ID. To update an existing plugin, keep its ID and increase its package version.
+
+## Read or change channel permissions
+
+Use the read-only SDK example to inspect a member’s permissions or register explicit write and inheritance scopes for a channel-management tool. [Channel permissions in API 1](Channel-permissions-API)

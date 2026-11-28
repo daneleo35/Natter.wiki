@@ -12,17 +12,11 @@ With built-in HTTPS, Natter detects the public IP. If you host behind a router, 
 
 1. Right-click the server header and select **Create channel**. Enter its name, choose **Permanent** or **Temporary**, set the **Participant limit**, and select **Save channel**. Channel creation and editing require the corresponding channel permissions.
 2. Right-click a channel and use **Edit channel** to change its topic, description, icon, voice profile or password. To restrict entry to particular people or groups, choose **Selected accounts and groups** in the access settings and fill in the allowed members and groups. Use channel permissions to control who can see, join, hear, or speak in each room.
-3. With the right permissions, drag a channel onto another to nest it, or drag to its upper or lower edge to reorder it. Right-click a permanent channel and choose **Make default join channel**, or use **More actions → Administration → Defaults** to choose the default and AFK rooms.
+3. With the right permissions, drag a channel onto another to nest it, or drag to its upper or lower edge to reorder it. Right-click a permanent channel and choose **Make default join channel**, or use **Tools → Server administration → Server Defaults** to choose the default and AFK rooms.
 
 ## Give a person or group access to one room
 
-1. Right-click the room, select **Edit channel**, and open **Access**.
-2. Under **Room access grants**, tick a person under **Granted users** or a group under **Granted groups**. Choose **Save channel**. For example, a tournament organiser can let a referee into a team room without sharing the team's password.
-3. To revoke access, untick the person or group and save. To remove every grant for the room, select **Clear access grants**, then **Save channel**.
-
-The grant bypasses the room’s own password, join power and selected-account or group restrictions. Members still need access through the parent room. Bans, explicit **Join** or **See** denials and participant limits still apply.
-
-The server saves grants across reconnects and restarts. Removing a grant or a matching group membership immediately rechecks access. Someone who qualifies under another rule or has already supplied the correct password can stay if they still meet the room’s other requirements.
+Open **Tools → Server administration → Channel Access & Ownership**. Use **Access Grants** for a room or branch, or **Ownership & Management** to delegate particular room actions. [Grant and inspect channel access](Channel-administration)
 
 ## Choose who can read and reply to a thread
 
@@ -39,9 +33,7 @@ Type `@` followed by part of a name in the message box. Click a suggestion or us
 
 ## Give people the right access
 
-1. Open **More actions → Administration → Groups**. Select an existing group, or choose **New group** to create one if you can manage groups. Group rank controls whom members can manage and which groups they can assign.
-2. In **Group permissions**, choose the group and scope, then set **Allow**, **Deny**, or **Inherit**. Use **User permissions** for an individual override. A powered user rule needs a value higher than the user’s highest group rank at that scope. To check the result, choose a person under **Inspect effective permissions** and select **Inspect** on the permission row.
-3. To assign a group, right-click a member and select **Set groups → Set server groups** or **Set channel groups**. Choose the group and action. The server checks your assignment permission and rank.
+Open **Tools → Server administration**. Choose **Groups & Memberships** to edit members, **Group Permissions** or **User Permissions** to set overrides, and **Effective Permissions** to inspect the server’s decision. Select **Save Changes → Apply changes** after reviewing the batch. [Channel administration](Channel-administration)
 
 Use **Manage virtual server** from the server header or **More actions** for server settings, including the client limit, reserved slots and shared-storage quotas. That screen needs **Edit virtual server settings**. The server owner claims the initial setup code and assigns groups. Permissions such as channel editing, group assignment, audit access, kicking and banning can be delegated independently.
 

@@ -22,4 +22,6 @@
 **Run a community**
 
 - [Manage a community](Manage-a-community)
+- [Channel administration](Channel-administration)
+- [Channel permissions in API 1](Channel-permissions-API)
 - [Connections, storage and encryption](Connections-storage-and-encryption)
