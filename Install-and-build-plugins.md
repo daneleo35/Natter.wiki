@@ -1,7 +1,7 @@
 ## Install a .natter plugin
 
 1. Open **Settings → Plugins → Import .natter plugin** and select the package.
-2. Review the publisher, plugin version, API version, dependencies and permissions. Tick the capabilities you want this plugin to use. For a signed package, compare the fingerprint with one you obtained from its publisher before marking it verified.
+2. Review the publisher, signing status, plugin version, API compatibility, dependencies and permissions. Select the capabilities you want the plugin to use. Natter checks the signatures of signed packages. Download plugins from a source you trust.
 3. Choose **Install plugin**, then **Enable plugin**. A plugin that adds a workspace tab appears beside **Soundboard**, **Music and Video** and **Screen Share**. Other plugins add settings, actions or providers.
 4. Return to **Settings → Plugins** to revoke a permission, disable the plugin, uninstall it or import an update. A server action also checks the connected account’s permissions. Each website connection asks for its own approval.
 
@@ -18,7 +18,15 @@ node build.cjs build . my-starter.natter
 node build.cjs inspect my-starter.natter
 ```
 
-Keep `api.min` and `api.max` set to `1`. To install your own project alongside the example, give it a different manifest ID. To update an existing plugin, keep its ID and increase its package version.
+Keep `api.min` and `api.max` set to `1`. To install your own project alongside the example, give it a different manifest ID. To update an existing plugin, keep its ID and increase its package version. Signed updates also need the original publisher name and signing key.
+
+## Server plugins and Marketplace
+
+- **Optional server plugins** are available on supported private builds and **Not Released Yet** for general availability. A server owner enables an approved module in **Manage Virtual Server → Plugins**. Members can choose **Install** or **Decline** and keep access to voice and chat either way.
+- **Report plugin** is available in private Natter 3.14.0. Open an installed plugin’s three-dot menu in **Settings → Plugins**. Sign in to the [Marketplace support form](https://officialgamershub.com/Natter/marketplace/portal/support/), check the prefilled package details, and submit the report when ready.
+- **Not Released Yet** for in-app community Marketplace distribution, website install and update links, and central signed runtime blocking.
+
+See [Build, sign and update](https://officialgamershub.com/Natter/plugin-development/packaging.html) for the full handbook and [API availability](https://officialgamershub.com/Natter/plugin-development/workflow-status.html) for supported interfaces. The Marketplace support email is **Natter@officialgamershub.com**.
 
 ## Read or change channel permissions
 

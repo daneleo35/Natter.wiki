@@ -10,7 +10,7 @@
 | POST | `/channels/{channel}/permissions/inspect` | Evaluates the supplied `user` and `permission` on the server. |
 | POST | `/channels/{channel}/permissions` | Applies a batch of channel operations at the supplied revision. |
 
-Send the app’s bearer token and an `Idempotency-Key` for POST requests. Writes require **channels.permissions.write**. Descendant changes also need **channels.permissions.inherit** and explicit app access to each affected channel. If the server returns a revision conflict, reload the state, review the changed permissions and submit the new intended batch. The SDK includes the complete schema in `plugin-sdk/integration-openapi.json`.
+Send the app’s bearer token and an `Idempotency-Key` for POST requests. Writes require **channels.permissions.write**. Descendant changes also need **channels.permissions.inherit** and explicit app access to each affected channel. If the server returns a revision conflict, reload the state, review the changed permissions and submit the new intended batch. The [HTTP reference](https://officialgamershub.com/Natter/plugin-development/http-reference.html) includes the current request schemas and [OpenAPI download](https://officialgamershub.com/Natter/plugin-sdk/integration-openapi.json).
 
 ## Use the desktop plugin workflow
 
