@@ -1,5 +1,14 @@
 Host Natter directly by IP on Linux x64. Choose [guided setup](#direct-ip-with-guided-setup) or [manual setup](#host-directly-by-ip). For containers, see [Host with Docker](Host-with-Docker). For a domain name, see [Use a domain with Caddy](Use-a-domain-with-Caddy#linux-with-systemd).
 
+**Not Released Yet**
+
+The next Linux server setup is in testing. Use the direct-IP instructions below with the current release.
+
+- **TOML configuration.** Guided systemd setup will put `NatterServer.toml` under `/var/lib/natter/instance`. Database credentials stay in protected storage.
+- **Archive setup and migration.** The launcher adds `setup`, `doctor`, `owner-recover`, and `migrate --preview`. Migration keeps the existing PostgreSQL database, uploads, TLS identity and original configuration. Preview it before applying any change.
+- **Automatic domain HTTPS.** The guided installer will offer a managed certificate for a public DNS name you control.
+- **Server plugin directory.** Private servers using signed catalogues can use `plugins` next to `NatterServer.toml`. Existing explicit plugin paths are retained.
+
 ## Direct IP with guided setup
 
 The guided installer supports Ubuntu 24.04 and 26.04, Debian 12 and 13, and Fedora 43, 44 and 45 on x64 with systemd. [Download the Linux setup bundle](https://github.com/daneleo35/Natter/releases/latest/download/Natter-Server-Setup-linux-x64.tar.gz), extract it, and open a terminal in the extracted `Natter-Server-Setup-linux` directory. Run `sudo bash install-linux.sh`. Choose **2. Linux with systemd**, enter the server name and the IPv4 address players will use, then confirm the install. Natter prints a join address and the one-time owner code.

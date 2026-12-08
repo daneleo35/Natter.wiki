@@ -4,10 +4,19 @@ Host Natter directly by IP on Windows x64. Natter handles HTTPS. Choose [guided 
 
 For a domain name, see [Use a domain with Caddy](https://officialgamershub.com/Natter/host-caddy/#windows-zip).
 
+**Not Released Yet**
+
+The next Windows server setup is in testing. Use the direct-IP instructions below with the current release.
+
+- **TOML configuration.** Guided setup will put `NatterServer.toml` under `%ProgramData%\Natter Server\instance`. Database credentials stay in protected storage.
+- **Archive setup and migration.** The launcher adds `setup`, `doctor`, `owner-recover`, and `migrate --preview`. Migration keeps the existing PostgreSQL database, uploads, TLS identity and original configuration. Preview it before applying any change.
+- **Automatic domain HTTPS.** The guided installer will offer a managed certificate for a public DNS name you control.
+- **Server plugin directory.** Private servers using signed catalogues can use `plugins` next to `NatterServer.toml`. Existing explicit plugin paths are retained.
+
 ## Direct IP with guided setup
 
 1. Download and open [Natter Server Setup for Windows](https://github.com/daneleo35/Natter/releases/latest/download/Natter-Server-Setup-win-x64.exe). Approve the Windows administrator prompt.
-2. Enter a server name and the IPv4 address members will use. Press Enter to keep the suggested ports. For members on your own network, keep the **lan** firewall setting. Choose **internet** if you want Windows to accept connections from outside your LAN.
+2. Enter a server name and the IPv4 address members will use. Press Enter to keep the suggested ports. Choose **lan** to limit the firewall rules to your local subnet, **internet** to allow any remote address on the selected ports, or **none** to manage firewall rules yourself.
 3. Type **yes**. Setup downloads Natter, installs its own Node.js and PostgreSQL runtimes, adds the Windows scheduled task, and starts the server. Windows starts Natter again after reboot.
 4. Enter the IP printed by setup in **Browse servers**. Under **Connection method**, choose **Claim server ownership** and enter the one-time code from the setup window. Select **Claim and connect**, then choose **Trust server** when prompted.
 
