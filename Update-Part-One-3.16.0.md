@@ -1,6 +1,6 @@
 # Natter 3.16.0 — Update Part One
 
-Update Part One brings the improvements below to Natter 3.16.0. Plugin API stays at **1**.
+Browse public servers, link your Marketplace badges, and try the updated plugin, voice and clip tools in Natter 3.16.0.
 
 ## What is included
 
@@ -34,9 +34,6 @@ Update Part One brings the improvements below to Natter 3.16.0. Plugin API stays
 
 - Administration: clearer group and room editors, join and talk powers, channel ownership, inherited access and effective-permission inspection, module settings, Security Activity, investigations and audit history.
 
-- Server hosting packages use the current instance configuration and preserve the existing direct-connect and HTTPS trust model. Follow the separate Guided and Manual installation guides; preview or unfinished installer features remain labelled Not Released Yet.
-
-- Natter for Windows verifies signed update metadata from GitHub Releases.
 
 ## Channel visibility and text-only rooms
 
@@ -57,10 +54,6 @@ On eligible Marketplace releases, **Install in Natter** and **Update in Natter**
 Open **Browse servers** on the welcome screen or **Connect** in the toolbar to choose a public listing or enter your server address. The Boys Hub is now publicly listed. If you have joined a server before, choose **Connect with saved profile** to keep your existing membership; **Join as a new member** creates a separate server profile. Ordinary HTTPS addresses use port 443; bare IP addresses use direct HTTPS port 3090. Put a custom port directly after the host, for example `voice.example.com:3100`. Server paths such as `/boys-hub` are preserved.
 
 Open **Settings → Plugins** to manage device plugins and optional features offered by the connected server. Server owners enable their offered plugins through **Manage virtual server**. Members independently choose whether to install them on their device. Declining does not prevent ordinary voice or chat. Leaving a server disables its features; server permissions still apply after installation.
-
-## Not Released Yet
-
-Part Two remains separate: unfinished community modules, the new microphone Shared Clip-to-Soundboard workflow and other gated roadmap extensions are not enabled by this update. The in-app community Marketplace catalogue is **Not Released Yet**. The Android preview remains at 3.5.0. Guided server installers retain their existing preview status; public ACME issuance/renewal and unfinished host acceptance must not be presented as verified. Physical-device audio quality, arbitrary game compatibility and older GPU performance are not universal guarantees. Android remains limited to voice, chat and receiving screen shares; desktop recording and clip editing are not Android features.
 
 [Join a server](https://natter.officialgamershub.com/join/) · [Natter features](https://natter.officialgamershub.com/features/) · [Plugin Development](https://natter.officialgamershub.com/plugin-development/) · [Download Natter](https://natter.officialgamershub.com/downloads/)
 
