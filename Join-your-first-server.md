@@ -1,40 +1,49 @@
-Ask your friend for the server’s IP or HTTPS address, including any custom port or path they give you. If the voice channel has a password, ask for that too.
+# Join a server
 
-## Install and set up audio
+Choose a community from **Public servers** in Natter 3.16.0, or get the address or invitation from your host.
 
-1. Download the client from the [latest release](https://github.com/daneleo35/Natter/releases/latest). On Windows x64, run the installer and open **Natter** from Start. On Ubuntu x64, download the DEB and open a terminal in the folder where you saved it. Replace `X.Y.Z` with the version in the downloaded filename. After installation, open **Natter** from Applications.
+## Install and launch
 
-   ```sh
-   sudo apt install ./Natter-X.Y.Z-linux-x64.deb
-   ```
+- **Windows x64.** Open [Natter Client downloads](https://natter.officialgamershub.com/downloads/#client), run the Windows EXE installer and open Natter from Start.
+- **Ubuntu x64.** Download the DEB under [Natter Client](https://natter.officialgamershub.com/downloads/#client). Open a terminal in the download folder, run the following command replacing X.Y.Z with the version in the downloaded filename, then open **Natter** from your applications menu.
 
-2. In the first-run wizard, select **Get started**. Under **Microphone & audio**, choose your **Microphone** and **Headphones or speakers** from the device lists.
-3. Select **Play output test** to check the headset. Select **Test microphone**, speak at your normal volume, and watch the level meter. Listen for distortion and adjust **Input gain** if needed. Select **Stop mic test** when finished. The test stays on your device.
-4. To set up voice activation, choose **Voice activation** under **Transmission mode**, then select **Calibrate microphone**. Stay quiet and then speak when prompted. Review the result and choose **Next**.
-5. Use **Skip this step** for optional recording and gameplay settings you don’t need. You can use **Skip for now** on the account step. Review the choices and select **Finish setup**. To reopen the wizard later, use **Settings → Setup → Run setup again**.
+```sh
+sudo apt install ./Natter-X.Y.Z-linux-x64.deb
+```
 
-![The Natter audio setup window](https://officialgamershub.com/Natter/assets/audio-setup.png)
+## Choose and test your audio
 
-## Connect and join a channel
+1. On first launch, choose **Get started**.
+2. Under **Microphone & audio**, choose your headset and microphone.
+3. Use **Play output test** to check where sound plays, then **Test microphone** to hear your voice privately. **Calibrate microphone** can measure room noise and a speech sample.
+4. Select **Next** and use **Finish setup** on the review page.
 
-To join a listed community, choose its name under **Public servers** in **Browse servers**. For an unlisted server, enter the address the host gave you.
+If you skipped setup, open **Settings**, select **Setup**, then choose **Run audio check**.
 
-For direct IP hosting, type the IP into **Server address**, for example `192.168.1.20`. Natter uses HTTPS on port 3090 automatically. Include the port if your host changed it, for example `192.168.1.20:3100` or `[fd12::20]:3100` for IPv6. Select **Trust server** the first time you connect. You can compare the key fingerprint in the prompt with your host. Natter remembers the trusted key and blocks the connection if it changes.
+![The Natter audio setup window](https://natter.officialgamershub.com/assets/audio-setup.png)
 
-1. Select **Browse servers** on the welcome screen or **Connect** in the toolbar. Enter the **Server address**. A server can be reached by address even if it has no public listing.
-2. Under **Connection method**, select **Join as new member**. Enter your **Display name**, then select **Join server**. Returning members can choose a saved server and **Use saved session**, or choose **Use server credentials** if they set a username and password.
-3. Keep your recovery key somewhere private. In the channel list, double-click the voice channel your friend is in, or select it and choose **Join channel**. Enter its password if prompted. Check the current channel name in the bottom bar.
-4. Check the mic and headphone icons in the bottom bar. If you chose **Hold to talk**, press the button while speaking. To bind a shortcut, use **Settings → Hotkeys → Hold to talk**. On Linux, keep the Natter window focused while using shortcuts.
-5. Ask your friend to confirm they can hear you and reply when they speak. If you still can’t talk, try **Chat** and check whether the room allows your group to speak.
+## Connect and speak
 
-![The server browser with a server address and display name entered](https://officialgamershub.com/Natter/assets/server-browser.png)
+1. Select **Browse servers** on the welcome screen or **Connect** in the toolbar. Choose **The Boys Hub** or another listed community under **Public servers**. To join an unlisted server, enter the host’s address in **Server address**. Include any path the host supplied.
+2. Under **How would you like to connect?**, choose **Join as a new member**, enter your **Display name** and select **Join as a new member**. If your host sent an invitation, choose **Join with an invitation** and paste the link instead.
+3. When returning to a server, choose **Connect with saved profile** to keep your existing membership and permissions. If your server uses a username and password, choose **Sign in with username and password** under **Advanced**. Keep your recovery key private.
+
+For direct IP hosting, enter the IP in **Server address**, for example `192.168.1.20`. Natter adds HTTPS and uses port 3090 automatically. If your host uses a different port, include it, for example `192.168.1.20:3100` or `[fd12::20]:3100` for IPv6. The first time you connect, choose **Trust server**. You can compare the key fingerprint shown in the prompt with your host. Natter remembers the key and blocks the connection if it changes.
+
+![The Server browser with a server address and display name entered](https://natter.officialgamershub.com/assets/server-browser.png)
+
+## Join voice and test
+
+1. Close the connection dialog and double-click a voice channel on the left. Its name appears in the bottom bar.
+2. Check your mic and headphones are unmuted. In Hold to talk mode, hold the talk control while speaking.
+3. Ask someone to confirm they can hear you. Reply when they speak. Use **Chat** to send a message if sound is missing.
+
+## Ubuntu shortcuts and saved sessions
+
+Keep Natter focused when you use **Hold to talk** or other keyboard shortcuts. On Linux, saved guest sessions use your desktop keyring. You can also use a password-protected local Natter account and sign in to it when you open the app.
 
 ## Check for updates
 
-Select **Updates** in Natter to check the signed update from GitHub’s latest release. On Windows, Natter verifies and downloads the installer before offering to restart and install. On Ubuntu, open the release from **Updates**, download the new DEB and install it with `sudo apt install ./FILENAME.deb`.
+Select **Updates** to check the signed update from GitHub’s latest release. On Windows, Natter verifies and downloads the installer before offering to restart and install. On Ubuntu, open the release from **Updates**, download the new DEB and install it with `sudo apt install ./FILENAME.deb`.
 
-On Ubuntu, saving a guest session uses your desktop keyring. A password-protected local Natter account can also store saved server sessions.
-
-See [Use voice, music and screen sharing](Use-voice-music-and-screen-sharing) for other channel tools.
-
-[Read this guide on the Natter website](https://officialgamershub.com/Natter/join/).
+[Read this guide on the Natter website](https://natter.officialgamershub.com/join/).

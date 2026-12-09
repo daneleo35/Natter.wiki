@@ -22,11 +22,12 @@ Keep `api.min` and `api.max` set to `1`. To install your own project alongside t
 
 ## Server plugins and Marketplace
 
-- **Optional server plugins** are available on supported private builds and **Not Released Yet** for general availability. A server owner enables an approved module in **Manage Virtual Server → Plugins**. Members can choose **Install** or **Decline** and keep access to voice and chat either way.
-- **Report plugin** is available in private Natter 3.14.0. Open an installed plugin’s three-dot menu in **Settings → Plugins**. Sign in to the [Marketplace support form](https://officialgamershub.com/Natter/marketplace/portal/support/), check the prefilled package details, and submit the report when ready.
-- **Not Released Yet** for in-app community Marketplace distribution, website install and update links, and central signed runtime blocking.
+- **Optional server plugins** are available in Natter 3.16.0 on compatible servers. A server owner enables an approved module in **Manage Virtual Server → Plugins**. Members can choose **Install** or **Decline** and keep access to voice and chat either way.
+- **Report plugin** is available in Natter 3.16.0. Open an installed plugin’s three-dot menu in **Settings → Plugins**. Sign in to the [Marketplace support form](https://natter.officialgamershub.com/marketplace/portal/support/), check the prefilled package details, and submit the report when ready.
+- Eligible **Install in Natter** and **Update in Natter** links open a specific release in Natter 3.16.0 when enabled. Review the release and approve its requested permissions in the client.
+- **Not Released Yet** for the in-app community Marketplace catalogue.
 
-See [Build, sign and update](https://officialgamershub.com/Natter/plugin-development/packaging.html) for the full handbook and [API availability](https://officialgamershub.com/Natter/plugin-development/workflow-status.html) for supported interfaces. The Marketplace support email is **Natter@officialgamershub.com**.
+See [Build, sign and update](https://natter.officialgamershub.com/plugin-development/packaging.html) for the full handbook and [API availability](https://natter.officialgamershub.com/plugin-development/workflow-status.html) for supported interfaces. The Marketplace support email is **Natter@officialgamershub.com**.
 
 ## Read or change channel permissions
 

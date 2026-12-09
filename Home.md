@@ -1,3 +1,5 @@
+- [Natter 3.16.0 · Update Part One](Update-Part-One-3.16.0)
+
 ## Start here
 
 - [Join your first server](Join-your-first-server) to install the Windows or Ubuntu client, set up your headset and connect to a friend.
