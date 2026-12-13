@@ -5,6 +5,7 @@
 - [Wiki home](Home)
 - [Join your first server](Join-your-first-server)
 - [Install and build plugins](Install-and-build-plugins)
+- [Integrate positional voice into your game](Integrate-positional-voice-into-your-game)
 - [Download Natter](https://github.com/daneleo35/Natter/releases/latest)
 
 **Host a server**

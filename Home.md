@@ -4,6 +4,7 @@
 
 - [Join your first server](Join-your-first-server) to install the Windows or Ubuntu client, set up your headset and connect to a friend.
 - [Install and build plugins](Install-and-build-plugins)
+- [Integrate positional voice into your game](Integrate-positional-voice-into-your-game)
 - [Download Natter](https://github.com/daneleo35/Natter/releases/latest) to get the current clients and server packages.
 
 ## Host a server
