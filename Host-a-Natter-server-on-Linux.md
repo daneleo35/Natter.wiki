@@ -1,4 +1,4 @@
-Host Natter directly by IP on Linux x64. Choose [guided setup](#direct-ip-with-guided-setup) or [manual setup](#host-directly-by-ip). For containers, see [Host with Docker](Host-with-Docker). For a domain name, see [Use a domain with Caddy](Use-a-domain-with-Caddy#linux-with-systemd).
+Host Natter directly by IP on Linux x64. Natter creates and renews the certificate for its built-in encrypted connection. Direct hosting needs no domain or Caddy. Choose [guided setup](#direct-ip-with-guided-setup) or [manual setup](#host-directly-by-ip). For containers, see [Host with Docker](Host-with-Docker). For a domain name, see [Use a domain with Caddy](Use-a-domain-with-Caddy#linux-with-systemd).
 
 **Not Released Yet**
 

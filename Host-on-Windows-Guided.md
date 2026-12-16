@@ -2,11 +2,13 @@
 
 [Choose a different Windows setup method](Host-on-Windows)
 
-**Not Released Yet.** This guide describes the upcoming Windows installer with a selectable installation folder and TOML configuration. Use the [manual Windows guide](Host-on-Windows-Manual) to host with the current release.
+The public release provides guided server setup. See the [manual Windows guide](Host-on-Windows-Manual) if you prefer to install and configure dependencies yourself.
 
-## Install Natter Server
+## Download, install, join
 
-1. Run Natter Server Setup and approve the administrator prompt. At **Installation directory for Natter and its runtimes**, enter a new folder on a local NTFS drive, such as `D:\Apps\Natter Server`. Press Enter to use the suggested folder.
+Direct IP uses Natter’s built-in encryption. A domain, certificate setup, and Caddy are optional.
+
+1. [Download Natter Server Setup](https://github.com/daneleo35/Natter/releases/latest/download/Natter-Server-Setup-win-x64.exe), run it, and approve the administrator prompt. At **Installation directory for Natter and its runtimes**, enter a new folder on a local NTFS drive, such as `D:\Apps\Natter Server`. Press Enter to use the suggested folder.
 2. Enter a server name. Choose **ip** for direct HTTPS on your LAN or an IP address, or **domain** if you control a public DNS name. Enter the reachable IP that members will use for voice and media. Press Enter to accept the suggested ports.
 3. Choose **lan** to limit the Windows Firewall rules to your local subnet, **internet** to allow remote connections on the selected Natter ports, or **none** to manage firewall rules yourself.
 4. Review the chosen folder and ports, then type **yes**. Setup installs Node.js and PostgreSQL, creates the `NatterServer` scheduled task and starts the server.

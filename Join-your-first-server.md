@@ -1,6 +1,6 @@
 # Join a server
 
-Choose a community from **Public servers** in Natter 3.16.0, or get the address or invitation from your host.
+Choose a community from **Public servers**, or get a join address or invitation from your host. For a direct server, enter the IP address and port your host supplied.
 
 ## Install and launch
 
@@ -28,7 +28,7 @@ If you skipped setup, open **Settings**, select **Setup**, then choose **Run aud
 2. Under **How would you like to connect?**, choose **Join as a new member**, enter your **Display name** and select **Join as a new member**. If your host sent an invitation, choose **Join with an invitation** and paste the link instead.
 3. When returning to a server, choose **Connect with saved profile** to keep your existing membership and permissions. If your server uses a username and password, choose **Sign in with username and password** under **Advanced**. Keep your recovery key private.
 
-For direct IP hosting, enter the IP in **Server address**, for example `192.168.1.20`. Natter adds HTTPS and uses port 3090 automatically. If your host uses a different port, include it, for example `192.168.1.20:3100` or `[fd12::20]:3100` for IPv6. The first time you connect, choose **Trust server**. You can compare the key fingerprint shown in the prompt with your host. Natter remembers the key and blocks the connection if it changes.
+For direct IP hosting, enter the IP in **Server address**, for example `192.168.1.20`. Natter adds HTTPS and uses port 3090 automatically. If your host uses a different port, include it, for example `192.168.1.20:3100` or `[fd12::20]:3100` for IPv6. If Natter shows **Trust server** on your first connection, compare the fingerprint with your host before trusting it. Natter remembers the key and blocks the connection if it changes.
 
 ![The Server browser with a server address and display name entered](https://natter.officialgamershub.com/assets/server-browser.png)
 

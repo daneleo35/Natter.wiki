@@ -1,6 +1,6 @@
 # Host with Docker
 
-Run Natter and PostgreSQL on Linux x64 with Docker Compose. Choose [guided setup](#direct-ip-with-guided-setup) or [manual Compose](#direct-ip-with-manual-compose). Both use Natter’s built-in HTTPS. Players choose **Trust server** on their first connection.
+Run Natter and PostgreSQL on Linux x64 with Docker Compose. Choose [guided setup](#direct-ip-with-guided-setup) or [manual Compose](#direct-ip-with-manual-compose). Both can use Natter’s built-in encryption without a separate web server, certificate setup, or domain. Players choose **Trust server** on their first connection.
 
 Caddy is optional. For a hostname and an automatically managed HTTPS certificate, see [Use a domain with Caddy](https://officialgamershub.com/Natter/host-caddy/#docker-compose).
 
