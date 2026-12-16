@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+ARG NATTER_ARCHIVE_SHA256
+ENV USER=container HOME=/home/container
+RUN usermod -l container -d /home/container node \
+    && install -d -m 0700 -o container -g node /home/container /var/lib/natter-provider-tls \
+    && install -d -m 0755 /opt/natter /etc/natter
+COPY natter-server-linux-x64.tar.gz /tmp/natter-server.tar.gz
+RUN test "${#NATTER_ARCHIVE_SHA256}" -eq 64 \
+    && printf '%s  /tmp/natter-server.tar.gz\n' "$NATTER_ARCHIVE_SHA256" | sha256sum -c - \
+    && tar --strip-components=1 --no-same-owner --no-same-permissions -xzf /tmp/natter-server.tar.gz -C /opt/natter \
+    && test -f /opt/natter/server/index.mjs \
+    && rm /tmp/natter-server.tar.gz
+COPY public-entrypoint.sh /usr/local/bin/natter-wings
+RUN chmod 0755 /usr/local/bin/natter-wings
+WORKDIR /home/container
+USER 1000:1000
+STOPSIGNAL SIGTERM
+ENTRYPOINT ["/usr/local/bin/natter-wings"]

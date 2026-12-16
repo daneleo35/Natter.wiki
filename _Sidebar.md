@@ -13,6 +13,7 @@
 - [Host a Natter server on Linux](Host-a-Natter-server-on-Linux)
 - [Host on Windows](Host-on-Windows)
 - [Host with Docker](Host-with-Docker)
+- [Host on Pterodactyl](Host-with-Pterodactyl)
 - [Update a Natter server](Update-a-Natter-server)
 - [Use a domain with Caddy](Use-a-domain-with-Caddy)
 

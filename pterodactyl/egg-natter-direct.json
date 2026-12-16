@@ -1,0 +1,85 @@
+{
+  "_comment": "Natter direct hosting for Pterodactyl 1.x. Build the Wings-local image first.",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "name": "Natter (Direct)",
+  "author": "admin@officialgamershub.com",
+  "description": "Runs Natter on a dedicated TCP allocation and a separate TCP/UDP voice allocation. The node administrator supplies the image and PostgreSQL database.",
+  "features": null,
+  "docker_images": {
+    "Natter public, Wings local": "~natter/public-wings:3.25.0"
+  },
+  "file_denylist": [],
+  "startup": "/usr/local/bin/natter-wings",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\":\"Natter ready\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nset -eu\nprintf '%s\\n' 'Natter image ready. Assign two ports and supply PostgreSQL in Startup.'",
+      "container": "debian:bookworm-slim",
+      "entrypoint": "sh"
+    }
+  },
+  "variables": [
+    {
+      "name": "Server name",
+      "description": "The community name shown to users.",
+      "env_variable": "HUB_NAME",
+      "default_value": "Natter",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|string|max:64"
+    },
+    {
+      "name": "Public IPv4",
+      "description": "Address guests enter and WebRTC advertises.",
+      "env_variable": "NATTER_PUBLIC_IP",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|ipv4"
+    },
+    {
+      "name": "Media allocation",
+      "description": "Secondary port allocated on this server. Allow both TCP and UDP.",
+      "env_variable": "NATTER_MEDIA_PORT",
+      "default_value": "44444",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|integer|min:1024|max:65535"
+    },
+    {
+      "name": "PostgreSQL URL",
+      "description": "An isolated, dedicated PostgreSQL database for this server.",
+      "env_variable": "DATABASE_URL",
+      "default_value": "",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "required|string|max:2048"
+    },
+    {
+      "name": "Hosting mode",
+      "description": "Leave empty for an independent server. Set managed only with the provider policy and TLS mounts.",
+      "env_variable": "NATTER_HOSTING_MODE",
+      "default_value": "",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "nullable|in:managed"
+    },
+    {
+      "name": "Provider policy path",
+      "description": "Managed mode expects the host-mounted read-only path /etc/natter/hosting-policy.json.",
+      "env_variable": "NATTER_HOSTING_POLICY",
+      "default_value": "",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "nullable|in:/etc/natter/hosting-policy.json"
+    }
+  ]
+}
