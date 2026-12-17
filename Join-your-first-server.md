@@ -1,6 +1,6 @@
 # Join a server
 
-Choose a community from **Public servers**, or get a join address or invitation from your host. For a direct server, enter the IP address and port your host supplied.
+Choose a community from **Public servers** in Natter, or get the address or invitation from your host.
 
 ## Install and launch
 
@@ -28,7 +28,7 @@ If you skipped setup, open **Settings**, select **Setup**, then choose **Run aud
 2. Under **How would you like to connect?**, choose **Join as a new member**, enter your **Display name** and select **Join as a new member**. If your host sent an invitation, choose **Join with an invitation** and paste the link instead.
 3. When returning to a server, choose **Connect with saved profile** to keep your existing membership and permissions. If your server uses a username and password, choose **Sign in with username and password** under **Advanced**. Keep your recovery key private.
 
-For direct IP hosting, enter the IP in **Server address**, for example `192.168.1.20`. Natter adds HTTPS and uses port 3090 automatically. If your host uses a different port, include it, for example `192.168.1.20:3100` or `[fd12::20]:3100` for IPv6. If Natter shows **Trust server** on your first connection, compare the fingerprint with your host before trusting it. Natter remembers the key and blocks the connection if it changes.
+For direct hosting, enter the address in **Server address**, for example `192.168.1.20`, or the exact hostname and port supplied by your host. Natter establishes its encrypted HTTPS connection automatically; IP addresses without an explicit port use 3090. If your host uses another port, include it, for example `192.168.1.20:3100` or `[fd12::20]:3100` for IPv6. The first time you connect to a server using its own certificate, compare the fingerprint with your host before choosing **Trust server**. Natter remembers the key and blocks the connection if it changes. An ordinary remote connection still uses HTTPS, including on your LAN.
 
 ![The Server browser with a server address and display name entered](https://natter.officialgamershub.com/assets/server-browser.png)
 
@@ -40,10 +40,10 @@ For direct IP hosting, enter the IP in **Server address**, for example `192.168.
 
 ## Ubuntu shortcuts and saved sessions
 
-Keep Natter focused when you use **Hold to talk** or other keyboard shortcuts. On Linux, saved guest sessions use your desktop keyring. You can also use a password-protected local Natter account and sign in to it when you open the app.
+Keep Natter focused when you use **Hold to talk** or other keyboard shortcuts. On Linux, saved guest sessions use your desktop keyring. To sync supported settings and saved servers across devices, use the [optional hosted Natter account](https://natter.officialgamershub.com/guides/hosting/optional-local-natter-account/). You can keep using a server profile without signing in to Natter.
 
 ## Check for updates
 
-Select **Updates** to check the signed update from GitHub’s latest release. On Windows, Natter verifies and downloads the installer before offering to restart and install. On Ubuntu, open the release from **Updates**, download the new DEB and install it with `sudo apt install ./FILENAME.deb`.
+Select **Updates** to check signed update information from the Natter website. On Windows, Natter downloads and verifies the installer from GitHub before offering to restart and install. On Ubuntu, open the release from **Updates**, download the new DEB and install it with `sudo apt install ./FILENAME.deb`. If you missed the 3.26.1 updater transition, download the latest installer manually.
 
 [Read this guide on the Natter website](https://natter.officialgamershub.com/join/).

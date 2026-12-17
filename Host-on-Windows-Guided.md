@@ -2,20 +2,17 @@
 
 [Choose a different Windows setup method](Host-on-Windows)
 
-The public release provides guided server setup. See the [manual Windows guide](Host-on-Windows-Manual) if you prefer to install and configure dependencies yourself.
+The 3.26.1 guided server setup creates the encrypted connection and TOML configuration for you. The default direct hosting option needs neither Caddy, a domain name nor a separately purchased certificate. Natter manages its own HTTPS identity.
 
 ## Download, install, join
 
-Direct IP uses Natter’s built-in encryption. A domain, certificate setup, and Caddy are optional.
+1. **Download** the [Natter Server Setup for Windows](https://github.com/daneleo35/Natter/releases/latest/download/Natter-Server-Setup-win-x64.exe) from the current release.
+2. **Install** by opening setup and approving the administrator prompt. Keep the default automatic encryption option. Give the server a name, choose the installation location and confirm the address your group will use, then type **yes**. Natter sets up its own encrypted connection.
+3. **Join** in Natter. Choose **Connect** and enter the address shown by setup. Use **Advanced → Set up as the server owner** for your first connection and enter your one-time owner code. Compare the fingerprint shown by setup before choosing **Trust server**.
 
-1. [Download Natter Server Setup](https://github.com/daneleo35/Natter/releases/latest/download/Natter-Server-Setup-win-x64.exe), run it, and approve the administrator prompt. At **Installation directory for Natter and its runtimes**, enter a new folder on a local NTFS drive, such as `D:\Apps\Natter Server`. Press Enter to use the suggested folder.
-2. Enter a server name. Choose **ip** for direct HTTPS on your LAN or an IP address, or **domain** if you control a public DNS name. Enter the reachable IP that members will use for voice and media. Press Enter to accept the suggested ports.
-3. Choose **lan** to limit the Windows Firewall rules to your local subnet, **internet** to allow remote connections on the selected Natter ports, or **none** to manage firewall rules yourself.
-4. Review the chosen folder and ports, then type **yes**. Setup installs Node.js and PostgreSQL, creates the `NatterServer` scheduled task and starts the server.
+Share the join address or create an invitation after you claim the server. When a guest chooses **Join as a new member** with an IP address, Natter remembers the server's first key and blocks unexpected changes later. An invitation verifies the expected key on the first join. Keep the owner code private.
 
-## Claim ownership
-
-Copy the join address shown by setup into **Browse servers**. Under **Connection method**, select **Claim server ownership** and enter the one-time code. Select **Claim and connect**. For direct HTTPS, compare the server fingerprint if Natter asks you to **Trust server**.
+For friends connecting over the internet, choose **internet** when asked about Windows Firewall, and enter the reachable public address. Forward TCP 3090 and TCP/UDP 44444, or the ports you chose. Keep PostgreSQL private. A separate internet connection is a good way to test whether players can reach your server.
 
 ## Change settings and check logs
 
@@ -25,8 +22,8 @@ Copy the join address shown by setup into **Browse servers**. Under **Connection
 
 ## Domain HTTPS with guided setup
 
-**Not Released Yet.** Use the [manual Caddy guide](https://officialgamershub.com/Natter/host-caddy/#windows-zip) with the current release.
+Choose this optional mode if you want a publicly trusted certificate for a DNS hostname. For a fresh direct server, you can use the default encrypted IP connection instead. Manual direct hostname hosting is described in the [domain guide](https://natter.officialgamershub.com/host-caddy/#use-a-hostname-with-natters-own-certificate).
 
-For domain mode, enter a DNS hostname such as `voice.example.org`. Point its DNS records at the server and allow inbound TCP **80** and **443** plus the media port, TCP and UDP. Setup adds the `NatterHttps` task. Share the full HTTPS address after certificate issuance succeeds. To investigate pending issuance, consult `%ProgramData%\Natter Server\logs\https.log`. Keep `%ProgramData%\Natter Server\tls\caddy` in your backup.
+To run guided setup with a domain, start the setup script with `-HttpsMode domain` and enter a DNS hostname such as `voice.example.org`. Point its DNS records at the server and allow inbound TCP **80** and **443** plus the media port, TCP and UDP. Setup adds the `NatterHttps` task. Share the full HTTPS address after certificate issuance succeeds. To investigate pending issuance, consult `%ProgramData%\Natter Server\logs\https.log`. Keep `%ProgramData%\Natter Server\tls\caddy` in your backup.
 
-[Read this guide on the Natter website](https://officialgamershub.com/Natter/host-windows-guided/).
+[Read this guide on the Natter website](https://natter.officialgamershub.com/host-windows-guided/).

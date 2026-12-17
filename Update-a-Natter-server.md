@@ -1,6 +1,6 @@
 ## Update from the client
 
-These controls work with the host updater installed by guided Windows, Linux systemd or Linux Docker setup. Sign in as the **server owner** with a current Natter client.
+These controls work with the host updater installed by guided Windows, Linux systemd or Linux Docker setup. Natter 3.26.1 moved the signed server update manifest and package checksums to the Natter website. If an older guided host missed the transition, refresh its updater with the latest setup before checking again. Preserve the existing data, database and certificate identity. Sign in as the **server owner** with a current Natter client.
 
 1. Open **Server actions → Manage virtual server → Host → Server updates**. Choose **Check for updates**. The host reports the installed and available versions.
 2. To install during a session, choose **Update now → Install and restart**. The host verifies the signed release, takes a backup and restarts the server. Connected members, including the owner, are disconnected during installation.
@@ -11,7 +11,7 @@ Guided setup defaults to `notify`. Select `auto` on the host to install future r
 
 ## Move a 2.4 host to managed updates
 
-A 2.4 server needs one manual installation of 3.0 or later. Set a maintenance time with your community. Use the manual update steps for [Windows](Host-on-Windows#back-up-and-update-the-server), [Linux systemd](Host-a-Natter-server-on-Linux#back-up-and-update) or [Docker Compose](Host-with-Docker#update-direct-ip-hosting). Back up PostgreSQL, configuration, uploaded files and the TLS key before swapping the application. For Docker, reuse the existing project and persistent volumes.
+A 2.4 server needs one manual installation of 3.0 or later. Set a maintenance time with your community. Use the manual update steps for [Windows](Host-on-Windows-Manual#back-up-update-and-recover), [Linux systemd](Host-a-Natter-server-on-Linux#update) or [Docker Compose](Host-with-Docker#update-direct-ip-hosting). Back up PostgreSQL, configuration, uploaded files and the TLS key before swapping the application. For Docker, reuse the existing project and persistent volumes.
 
 Enroll the existing guided installation during that maintenance window.
 

@@ -4,83 +4,29 @@
 
 ## Direct IP with the current Windows ZIP
 
-1. Install [Node.js 24 LTS](https://nodejs.org/en/download) (24.14 or later) and [PostgreSQL](https://www.postgresql.org/download/windows/). Keep PostgreSQL on this computer and use its default port, TCP 5432.
-2. Download the Windows ZIP under [Natter Server](https://officialgamershub.com/Natter/downloads/#server). Select **Extract All** and open the folder containing `start-server.cmd`.
+Natter 3.26.1 includes a launcher that creates its configuration, storage directories and HTTPS certificate. Windows manual hosting requires Node.js 24 LTS and PostgreSQL. Caddy, a public domain and a separately installed HTTPS certificate are optional.
+
+1. Install [Node.js 24 LTS](https://nodejs.org/en/download) and [PostgreSQL](https://www.postgresql.org/download/windows/) on the host. Keep PostgreSQL private.
+2. Download the Windows server ZIP from [Natter Server](https://natter.officialgamershub.com/downloads/#server). Download its SHA-256 from the [Natter website checksum](https://natter.officialgamershub.com/release-metadata/Natter-Server-3.26.1-win-x64.zip.sha256) for 3.26.1. For future versions, replace the version in that URL with the current release version. Compare it with `Get-FileHash -Algorithm SHA256 Natter-Server-VERSION-win-x64.zip` before extracting the ZIP.
 
 ## Create the Natter database
 
-In PostgreSQL’s **SQL Shell (psql)**, connect as the administrator `postgres` using the password you chose during installation. Replace the example with a strong password. Letters and digits simplify the database URL. Percent-encode other characters when you put the password in the URL.
+In PostgreSQL's SQL Shell (psql), connect as the administrator and create the Natter role and database. Replace the sample password with your own strong password.
 
 ```sql
 CREATE ROLE natter LOGIN PASSWORD 'REPLACE_WITH_A_STRONG_PASSWORD';
 CREATE DATABASE natter OWNER natter;
 ```
 
-## Configure Natter
+Save the connection URL on one line in a private file outside the archive, such as `C:\Private\postgres-connection.txt`. Percent-encode special characters in the URL password.
 
-Open PowerShell in the folder containing `start-server.cmd` and run:
-
-```powershell
-Copy-Item server.env.example .env
-notepad .env
+```text
+postgresql://natter:REPLACE_WITH_A_STRONG_PASSWORD@127.0.0.1:5432/natter
 ```
 
-- Set `HUB_NAME` to the name friends will see.
-- Replace `CHANGE_ME` in `DATABASE_URL` with your database password.
-- Natter saves uploads in `data/files` inside the extracted server folder by default.
+## Configure and start Natter
 
-Set the following values in `.env`. Run `ipconfig` to find your local address, then replace `192.168.1.20` with the LAN or public IP members will use. For IPv6, set both bind addresses to `::` and enter your IPv6 address in `API_TLS_IP` without brackets. Leave `TRUST_PROXY`, `API_PROXY_IP` and `API_PROXY_TOKEN` unset.
-
-```dotenv
-API_BIND=0.0.0.0
-API_TLS_IP=192.168.1.20
-API_TLS_DIRECTORY=data/tls
-PORT=3090
-MEDIA_BIND=0.0.0.0
-MEDIA_PORT=44444
-```
-
-## Start and claim ownership
-
-In Windows Defender Firewall, allow inbound TCP **3090** and TCP and UDP **44444**. For LAN hosting, limit the rules to your local network. If members connect from the internet through a router, forward those ports to the server. Keep PostgreSQL on TCP **5432** private.
-
-Run this from the extracted server folder and leave the terminal open.
-
-```powershell
-.\start-server.cmd
-```
-
-1. Find the one-time owner code and `Natter direct join address` in the terminal. The address includes the port if you changed it from 3090.
-2. Open Natter and enter the join address and your display name in **Browse servers**. Under **Connection method**, choose **Claim server ownership** and enter the code. Choose **Trust server** when prompted. You can compare the key fingerprint with the one in the terminal. Check that **Manage virtual server** appears under server actions.
-
-## Connect from another computer
-
-1. On the second PC, enter the server’s join address in **Browse servers** and choose **Trust server** when prompted.
-2. Pick a different display name and join the same voice channel.
-3. Send a message and check you can hear each other both ways.
-
-## List your server publicly
-
-To list an internet-reachable server, sign in as its owner and open **Manage virtual server → Host**. Tick **Public server** and choose **Apply**. The directory detects the public IP for built-in HTTPS. Check the **Host** tab for the result. Clear the option and apply to remove the listing.
-
-## Back up and update the server
-
-1. Stop Natter with Ctrl+C and keep PostgreSQL running while you back up the `natter` database with `pg_dump`.
-2. Back up your configuration, uploaded files and TLS keys. Keep external storage paths if you configured them.
-3. Extract the verified new ZIP into a separate folder. Copy the configuration, files and keys to the new installation and start it with `start-server.cmd`.
-4. Test chat, voice and uploads from a second computer. Keep the old folder and database backup until the update works.
-
-## Recover the owner profile
-
-If you lose access to the owner profile, stop the server and run `node --env-file=.env server/owner.mjs recover` from the server folder. Use the new code to reclaim ownership.
-
-## TOML setup for the next Windows ZIP
-
-**Not Released Yet.** Use the current-release steps below if your ZIP does not include the new instance launcher.
-
-Extract the archive into a folder you choose. Install PostgreSQL and create a database for Natter. Install Node.js 24.14 or newer if the archive has no bundled runtime.
-
-Save the PostgreSQL connection URL in a private text file. In PowerShell, open the extracted server folder and run:
+Open PowerShell in the extracted server folder. For a LAN server, run:
 
 ```powershell
 .\start-server.cmd setup --name "My Natter Server" --database-file "C:\Private\postgres-connection.txt"
@@ -88,6 +34,26 @@ Save the PostgreSQL connection URL in a private text file. In PowerShell, open t
 .\start-server.cmd start
 ```
 
-Edit `NatterServer.toml` in the instance folder for ordinary server settings. Set `Network.BindAddress` and `Security.CertificateAddress` if you need a specific local IP. Use `--instance` on each command when you keep configuration and data in a separate folder. Retain the database, instance folder and certificate keys when updating. For an older archive, run `migrate --preview` before migrating its configuration.
+For internet hosting on a fresh instance, add `--hosting internet --address YOUR_PUBLIC_IP` to the setup command. You can use an exact DNS hostname instead of an IP if you have one. Natter generates the certificate for that address and stores its private key in the instance directory. When using a hostname, share the exact hostname with its port (for example `voice.example.org:3090`).
 
-[Read this guide on the Natter website](https://officialgamershub.com/Natter/host-windows-manual/).
+Edit `NatterServer.toml` for ordinary server settings. The default connection port is TCP **3090** and the voice/media port is TCP and UDP **44444**. For a specific LAN adapter, set `Network.BindAddress` and `Security.CertificateAddress` to that local IP. Keep the protected instance data private; the database connection settings and certificate key are needed for restoration.
+
+## Allow connections and claim ownership
+
+In Windows Defender Firewall, allow inbound TCP **3090** and TCP/UDP **44444**, using your configured ports if different. For a LAN server, restrict access to the local network. For friends outside your network, arrange port forwarding or another reachable connection and test from a different network. The PostgreSQL port stays private.
+
+1. Find the one-time owner code and the join address in the terminal.
+2. In Natter, open **Connect → Advanced → Set up as the server owner**. Enter the address and code and compare the server fingerprint before choosing **Trust server**.
+3. Join from a second computer using the printed address or an invitation. Send a message and test two-way voice before inviting your group.
+
+For a publicly trusted certificate without a fingerprint prompt, see the [optional domain guide](https://natter.officialgamershub.com/host-caddy/).
+
+## Back up, update and recover
+
+Stop the server for a consistent PostgreSQL backup and copy the complete instance directory, including `NatterServer.toml`, uploaded files and certificate key. Keep the archive's version separate from those persistent files when upgrading. Use the same instance directory with `--instance DIRECTORY` on every command when you store it outside the extracted installation.
+
+For an older environment-based installation, use `.\start-server.cmd migrate --preview`, review the reported paths, then apply the migration only when the backup is ready and the old server is stopped. The migration preserves the existing database and files.
+
+If your owner code expires before the server is claimed, stop the server and run `.\start-server.cmd owner-recover` with the same instance directory. Use the replacement code promptly after starting again.
+
+[Read this guide on the Natter website](https://natter.officialgamershub.com/host-windows-manual/).

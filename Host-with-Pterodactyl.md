@@ -1,6 +1,6 @@
 # Host on Pterodactyl
 
-With Natter's direct egg, guests use the node's public IP and assigned port. Natter manages the encrypted connection itself. Use a separate PostgreSQL database for each server.
+With Natter's direct egg, guests use the node's public IP and assigned port. Natter manages the HTTPS certificate and encrypted connection itself, so Caddy and a public certificate are optional. Use a separate PostgreSQL database for each server.
 
 ## Download and build the image
 
@@ -9,23 +9,23 @@ Download the [egg](https://raw.githubusercontent.com/wiki/daneleo35/Natter/ptero
 ```sh
 mkdir natter-wings && cd natter-wings
 wiki=https://raw.githubusercontent.com/wiki/daneleo35/Natter/pterodactyl
-release=https://github.com/daneleo35/Natter/releases/download/v3.25.0
-archive=Natter-Server-3.25.0-linux-x64.tar.gz
+release=https://github.com/daneleo35/Natter/releases/download/v3.26.1
+archive=Natter-Server-3.26.1-linux-x64.tar.gz
 curl -fsSLO "$wiki/Dockerfile.public"
 curl -fsSLO "$wiki/public-entrypoint.sh"
 curl -fsSLO "$release/$archive"
-curl -fsSLO "$release/$archive.sha256"
+curl -fsSLO "https://natter.officialgamershub.com/release-metadata/$archive.sha256"
 sha256sum -c "$archive.sha256" &&
 cp "$archive" natter-server-linux-x64.tar.gz &&
-docker build -f Dockerfile.public -t natter/public-wings:3.25.0 \
+docker build -f Dockerfile.public -t natter/public-wings:3.26.1 \
   --build-arg NATTER_ARCHIVE_SHA256="$(sha256sum "$archive" | cut -d ' ' -f 1)" .
 ```
 
 ## Install and start
 
-1. In the Pterodactyl admin panel, import the egg and create a server using the Wings node where you built the image.
+1. In the Pterodactyl admin panel, import the egg, update its local Docker image name to `~natter/public-wings:3.26.1`, and create a server using the Wings node where you built the image. Keep the local image tag aligned with the archive you built.
 2. Assign the primary allocation for the Natter connection and a separate media allocation. Open the primary port on TCP and the media port on both TCP and UDP.
-3. In Startup, enter the node's public IPv4 address, the media allocation, and the server's dedicated PostgreSQL connection URL. Use certificate verification when PostgreSQL is on another host. Keep **Hosting mode** and **Provider policy path** blank for the public 3.25.0 archive.
+3. In Startup, enter the node's public IPv4 address, the media allocation, and the server's dedicated PostgreSQL connection URL. Use certificate verification when PostgreSQL is on another host. Keep **Hosting mode** and **Provider policy path** blank for the public archive.
 4. Start the server and copy the one-time owner code from the console. In Natter, open **Connect**, enter the public IP and primary port, and choose **Advanced → Set up as the server owner**. Compare the fingerprint from the server log if prompted.
 
 ## Invite your group

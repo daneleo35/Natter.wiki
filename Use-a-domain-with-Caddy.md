@@ -1,146 +1,164 @@
 # Use a domain with Caddy
 
-Use this optional setup when you want players to join at a hostname such as `voice.example.org`. Caddy manages the HTTPS certificate. Natter handles voice and screen sharing directly on port **44444** by default.
+The normal Natter server can host its own encrypted connection. You do not need Caddy, a website, a purchased certificate or even a DNS name to host by IP. Ordinary Natter connections use HTTPS automatically. This guide covers the optional use of a public hostname and a publicly trusted HTTPS certificate. Caddy obtains and renews that certificate automatically. Natter still handles voice and screen sharing on its separate media port (**44444** by default).
 
-Choose the path for your host. [Linux with systemd](#linux-with-systemd) · [Windows ZIP](#windows-zip) · [Docker Compose](#docker-compose)
+For a fresh installation, the [Windows](Host-on-Windows-Guided#domain-https-with-guided-setup), [Linux systemd](https://natter.officialgamershub.com/host-linux/#domain-https-with-guided-setup) and [Docker](https://natter.officialgamershub.com/host-docker/#domain-https-with-guided-setup) guided installers offer **domain** mode. Enter a hostname without `https://`, a port or a path. Share the resulting full **`https://voice.example.org`** URL once setup's certificate check passes.
+
+Direct-IP setup remains encrypted, using Natter's own certificate and the client's **Trust server** prompt. It does not obtain a public certificate for your domain. Existing manual proxy installations are not changed by guided setup; use the deliberate configuration below.
+
+## Use a hostname with Natter's own certificate
+
+For a fresh manual Windows or Linux server, point your DNS hostname at the reachable server address. Add `--hosting internet --address voice.example.org` to the archive launcher's `setup` command, as described in the [Windows](Host-on-Windows-Manual) and [Linux](https://natter.officialgamershub.com/host-linux/#direct-ip-with-the-linux-archive) guides. This uses native direct HTTPS on the selected connection port, commonly 3090. Open TCP 3090 and TCP/UDP 44444, or your configured ports, and share `voice.example.org:3090`. Members verify the fingerprint shown in the app with the one printed by the server. Ports 80 and 443 are needed only if your chosen public certificate or proxy configuration requires them.
+
+Existing reverse-proxy installations should keep their configuration and keys when upgrading. Switching them to direct hosting is a separate migration that must preserve the database, data and trusted identity.
+
+## DNS, ports and pending certificates
+
+- Point every DNS A/AAAA record at the server. Remove stale AAAA records; use DNS-only records if a CDN proxy blocks certificate validation or direct media.
+- Allow and, where needed, forward TCP **80** and **443** to Caddy. Keep them available for renewal. Do not replace another service already using those ports without reviewing that host's configuration.
+- Allow the configured media port in both TCP and UDP. The examples use **44444**; use your actual port. HTTPS working does not prove voice/media reachability.
+- Keep PostgreSQL and Natter's backend API private. The examples use loopback **3090** for the backend.
+
+If DNS or certificate issuance is unavailable, leave the service's private keys and configuration intact. Caddy retries automatically. Inspect its logs and fix DNS/firewall/router forwarding; do not disable certificate verification or expose the backend as an HTTP workaround. The guided installers print retry instructions. Their local HTTPS check verifies the certificate and backend, but another network must still be able to reach your public ports.
 
 ## Linux with systemd
 
-Set up Natter first using [Host on Linux](https://officialgamershub.com/Natter/host-linux/). Point a DNS name at your host and [install Caddy](https://caddyserver.com/docs/install). Add the following to `/etc/caddy/Caddyfile`. Replace the hostname and use the port configured in Natter.
+For a fresh installation with a publicly trusted certificate, use [guided Linux domain setup](https://natter.officialgamershub.com/host-linux/#domain-https-with-guided-setup). The following manual procedure is for an existing server that still uses the legacy `natter.env` configuration. If your server uses `NatterServer.toml`, keep the current configuration and use its matching guided or documented proxy migration procedure rather than creating a second environment file. For legacy configurations, [install Caddy](https://caddyserver.com/docs/install) and create one random shared proxy proof token:
+
+```sh
+openssl rand -hex 32
+```
+
+Keep the token private. Put the same generated value in `API_PROXY_TOKEN` in `/etc/natter/natter.env` and in the Caddy header below. Protect both files from other users. Replace the example hostname and token; use your configured backend port.
 
 ```caddyfile
 voice.example.org {
-    reverse_proxy 127.0.0.1:3090
+    tls {
+        reuse_private_keys
+    }
+    reverse_proxy 127.0.0.1:3090 {
+        header_up X-Boys-Hub-Proxy REPLACE_WITH_THE_SAME_64_HEX_TOKEN
+    }
 }
 ```
 
-If Caddy is already running, run `sudo systemctl reload caddy`. To start it now and after reboot, run `sudo systemctl enable --now caddy`.
+In `/etc/natter/natter.env`, remove `API_TLS_IP` and `API_TLS_HOST`, and set:
 
-In `/etc/natter/natter.env`, remove `API_TLS_IP`, set `API_BIND=127.0.0.1` and add `TRUST_PROXY=true` for the local proxy. For the IPv4 example, set `MEDIA_BIND=0.0.0.0` and `MEDIA_PUBLIC_ADDRESS=voice.example.org`, then restart Natter with `sudo systemctl restart natter`. Use a hostname that resolves directly to the server for media. Apply the following rules to the host firewall and any router or cloud firewall in front of it.
+```dotenv
+API_BIND=127.0.0.1
+PORT=3090
+TRUST_PROXY=true
+API_PROXY_IP=127.0.0.1
+API_PROXY_TOKEN=REPLACE_WITH_THE_SAME_64_HEX_TOKEN
+NATTER_PUBLIC_URL=https://voice.example.org
+MEDIA_BIND=0.0.0.0
+MEDIA_PUBLIC_ADDRESS=voice.example.org
+MEDIA_PORT=44444
+```
 
-- **TCP 443** to the HTTPS proxy, for sign-in, messages and signalling. The Caddy example also uses TCP 80 for certificate validation and HTTP redirects.
-- **UDP and TCP 44444** directly to Natter for WebRTC media.
-- **TCP 3090 and TCP 5432** stay on loopback, for the API and PostgreSQL respectively.
-- **TURN** is optional for networks that block direct media. Use your TURN listener’s ports and set `TURN_URLS` and `TURN_SECRET` to match it.
+The media hostname must resolve directly to the reachable server. An IPv6 installation needs a matching media listener/address and reachable IPv6 ports; do not copy the IPv4 wildcard blindly. Keep the existing Caddy certificate storage and service account. `reuse_private_keys` preserves Natter's remembered server-key identity during certificate renewal.
 
-Enter your domain’s HTTPS address in **Browse servers** and repeat the chat and two-way voice test from a second computer.
+Validate your edited Caddy configuration, then reload that service and restart Natter:
+
+```sh
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl reload caddy
+sudo systemctl restart natter
+```
+
+For a newly installed Caddy service that is not running yet, use `sudo systemctl enable --now caddy` instead of reload. These steps deliberately configure a manual installation; Natter's updater does not convert an existing proxy setup for you.
 
 ## Windows ZIP
 
-Set up Natter first using the [Windows ZIP](https://officialgamershub.com/Natter/host-windows/#direct-ip-with-the-windows-zip).
+For a fresh server, use the [guided Windows domain setup](Host-on-Windows-Guided#domain-https-with-guided-setup) if you need a publicly trusted certificate. The following manual proxy steps apply to legacy Windows ZIP installations that still use `.env`. Point the domain at the server and open/forward TCP 80/443 plus the media port. Keep the backend and PostgreSQL private.
 
-1. Point a DNS name such as `voice.example.org` to your public IP.
-2. In Windows Defender Firewall, allow TCP 80 and 443 and TCP/UDP 44444. Forward the same ports if you’re behind a router. Keep 3090 and 5432 private.
-3. Download [Caddy for Windows](https://caddyserver.com/download) and put `caddy.exe` in its own folder. Create a file named `Caddyfile` there. Replace the hostname and use the port configured in Natter.
+Download [Caddy for Windows](https://caddyserver.com/download) and keep its executable, config and certificate storage in a dedicated protected location. In a terminal with your installed Node.js, generate a token:
 
-```caddyfile
-voice.example.org {
-    reverse_proxy 127.0.0.1:3090
-}
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-Open PowerShell in the Caddy folder. Start it and leave the window open.
+Use the same token in Natter's `.env` and the Caddyfile shown in the Linux section. Apply those loopback/proxy settings to `.env`, removing both direct-certificate settings. Set the media bind/address for your network. Keep the token and certificate keys private.
+
+From the Caddy folder, start it and keep the process running:
 
 ```powershell
 .\caddy.exe run --config .\Caddyfile --adapter caddyfile
 ```
 
-In `.env`, remove `API_TLS_IP`, set `API_BIND=127.0.0.1` and add `TRUST_PROXY=true` for the local proxy. For the IPv4 example, set `MEDIA_BIND=0.0.0.0` and set `MEDIA_PUBLIC_ADDRESS` to the IP or hostname your friends can reach. Press Ctrl+C in the Natter terminal and run `.\start-server.cmd` again. Enter the domain’s HTTPS address in **Browse servers** and repeat the chat and two-way voice test from a second PC.
+Restart Natter with `.\start-server.cmd`. For automatic startup, use the domain option in a fresh guided installation or deliberately manage your existing Caddy service; this manual ZIP command alone does not install a background service.
 
 ## Docker Compose
 
-Use these steps for a fresh Docker Compose installation with a domain. This Compose configuration runs Caddy on ports **80** and **443** to manage the HTTPS certificate and forward connections to Natter. Media still connects directly to Natter on port **44444**.
+For a **fresh** manual domain project, install Docker Engine, Compose, `curl`, `openssl` and `sha256sum`. This recipe uses IPv4 media. Guided IPv6 hosting is available through systemd; Docker IPv6 still requires its own reviewed host-network configuration.
 
-- Install [Docker Engine and the Compose plugin](https://docs.docker.com/engine/install/) for your distro. Check with `docker compose version`. Install `curl` and `openssl` if they’re missing.
-- Point a DNS name at the host’s public IPv4 address. Use a direct DNS record so clients can reach both HTTPS and voice traffic.
-- Make sure TCP **80** and **443** are free for Caddy. Allow those ports and TCP/UDP **44444** through your host, router and cloud firewalls as applicable. Configure Docker’s published-port filtering if your host firewall does not cover it. The Natter API and PostgreSQL ports stay private.
-- For a host with an existing HTTPS proxy already on ports 80 and 443, see [Linux with systemd](#linux-with-systemd).
+The current Compose files use a shared PostgreSQL socket. Keep your current configuration and volumes when upgrading an existing server.
 
-## Download the domain Compose files
+Download the domain files:
 
 ```sh
 mkdir -p "$HOME/natter-docker-domain"
 cd "$HOME/natter-docker-domain"
 files=https://officialgamershub.com/Natter/docker-setup
-for file in compose.yaml Dockerfile Caddyfile postgres-init.sh; do
-  curl -fsS "$files/$file" -o "$file" || break
+for file in compose.yaml Dockerfile Caddyfile postgres-init.sh postgres-hba.conf; do
+  curl -fsS "$files/$file" -o "$file" || exit 1
 done
 curl -fsS "$files/dockerignore.txt" -o .dockerignore
 chmod 0755 postgres-init.sh
 ```
 
-Check that all five files are present. Pick the Linux server version shown under [Natter Server](https://officialgamershub.com/Natter/downloads/#server) and replace `X.Y.Z` below with that version.
+Choose the Linux x64 server version under [Natter Server](https://natter.officialgamershub.com/downloads/#server). Replace `X.Y.Z` and verify the archive:
 
 ```sh
 version=X.Y.Z
 asset="Natter-Server-${version}-linux-x64.tar.gz"
 release="https://github.com/daneleo35/Natter/releases/download/v${version}"
 curl -fSLO "$release/$asset"
-curl -fSLO "$release/$asset.sha256"
+curl -fSLO "https://natter.officialgamershub.com/release-metadata/$asset.sha256"
 sha256sum -c "$asset.sha256"
 ```
 
-Continue after the checksum reports **OK**.
-
-## Start the domain setup
-
-Generate the Compose environment file once, before the first launch. Replace `voice.example.org` with your DNS name. The passwords are generated as hex so they can be used in a database URL.
+After **OK**, create `.env` once. Replace `voice.example.org` and the media address `192.0.2.10` with your real values. The public hostname and reachable media address are separate settings. The pinned Caddy image is the same reviewed version used by guided setup.
 
 ```sh
 (
   umask 077
   set -C
-  printf 'NATTER_VERSION=%s\nNATTER_HOST=%s\nPOSTGRES_ADMIN_PASSWORD=%s\nNATTER_DB_PASSWORD=%s\n' \
-    "$version" voice.example.org "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
+  printf 'NATTER_VERSION=%s\nNATTER_HOST=%s\nNATTER_HTTPS_HOST=%s\nNATTER_API_PORT=3090\nNATTER_MEDIA_PORT=44444\nPOSTGRES_ADMIN_PASSWORD=%s\nNATTER_DB_PASSWORD=%s\nNATTER_PROXY_TOKEN=%s\nNATTER_CADDY_IMAGE=%s\n' \
+    "$version" 192.0.2.10 voice.example.org \
+    "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" \
+    'caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0' > .env
 )
 docker compose up -d --build
 docker compose ps
 docker compose logs --tail=80 app caddy
 ```
 
-Edit `.env` if you want to add a display name such as `NATTER_NAME="Friday Crew"`. Keep the database passwords after the first launch. Changes to `.env` alone do not rotate passwords in an existing database.
+Allow TCP **80/443** and your chosen TCP/UDP media port. Caddy shares the app's network namespace and reaches its private loopback API; no backend API or database port should be published. The app's internal health check can pass before Caddy has obtained the public certificate.
 
-## Claim ownership and test the domain setup
+For an **existing** manual Compose project, keep its directory, project name, `.env`, passwords, proxy proof token and persistent volume names. The template's manual defaults preserve the `natter` project and `natter_caddy-data` certificate volume; do not rename them to the fresh guided project's `natter-guided` / `natter-guided_tls`. If you previously used custom names, retain those through `NATTER_PROJECT_NAME` and `NATTER_TLS_VOLUME` or your existing Compose configuration. An older `caddy-config` volume is not a reason to delete data. Review any missing new environment keys against your actual configuration; regenerating `.env` is not an update procedure.
 
-Find the one-time owner code in the app logs. Open your server’s HTTPS address in Natter’s **Browse servers**, choose **Claim server ownership** under **Connection method** and enter that code. Keep the code private.
+## Claim ownership and check reachability
 
-Ask someone on a second client to join the same channel. Confirm they can read a test message and hear you both ways. Use the logs and health command if the connection fails.
+Enter **`https://voice.example.org`** in Natter's **Browse servers**, choose **Claim server ownership** and enter the one-time code from the app log. Keep that code private. A valid public certificate normally needs no private-key trust override. Stop and investigate any certificate error rather than accepting a different identity.
 
-```sh
-docker compose logs -f app caddy
-```
+Join from another network/client and test a message and two-way voice. For Docker, inspect:
 
 ```sh
-docker compose exec app node -e 'fetch("http://127.0.0.1:3090/health").then(r => r.text()).then(console.log)'
+docker compose logs --tail=80 app caddy
 ```
 
-The app should report `"status":"ok"` and `"media":true`. If sign-in works but voice doesn’t, check that both TCP and UDP **44444** reach the host and that `NATTER_HOST` resolves directly to it. Containers restart when Docker starts after a reboot, unless they were manually stopped.
+Use your full public `https://voice.example.org/health` URL with normal certificate validation. A local check is not proof of router forwarding or external media connectivity.
 
-## List a server with a domain
+## List your server publicly
 
-Set `NATTER_PUBLIC_URL` to the server’s full HTTPS address, such as `https://voice.example.org`. On Linux, add it to `/etc/natter/natter.env` and restart Natter. With the Windows ZIP, add it to `.env` and restart Natter. With Docker, add it under the `app` service’s `environment` in `compose.yaml` and run `docker compose up -d`.
+Guided domain setup sets `NATTER_PUBLIC_URL` to the full HTTPS address. On a manual native install, set it in the server environment; with manual Compose, add it under the app's environment if your reviewed template does not already derive it from `NATTER_HTTPS_HOST`. Restart/recreate only your existing app configuration. Then use **Manage virtual server → Host → Public server → Apply**. The directory verifies the address before listing it.
 
-In Natter, open **Manage virtual server → Host**, tick **Public server** and choose **Apply**. The directory verifies the address before listing it.
+## Back up and update the domain setup
 
-## Back up the domain setup
+Keep the database, uploads, private `.env`/proxy token, Caddyfile and certificate storage together in an off-host private backup. For Compose, preserve the actual database/files/certificate volumes belonging to your existing project. Stop Caddy before copying its data, and stop Natter before the database/uploads backup. Use your existing project name and backup procedure; do not delete/recreate volumes as part of an update.
 
-Run these commands from the Compose directory. Copy the resulting backup off the host and keep it private because it contains `.env`. Stop Natter and Caddy before dumping the database and copying uploads.
-
-```sh
-backup="$HOME/natter-docker-$(date +%F-%H%M%S)"
-install -d -m 0700 "$backup"
-docker compose stop caddy app
-docker compose exec -T db pg_dump -U postgres -d natter -Fc > "$backup/natter.dump"
-docker compose run -T --rm --no-deps --entrypoint tar app -czf - -C /var/lib/natter files > "$backup/files.tar.gz"
-cp .env compose.yaml Dockerfile .dockerignore Caddyfile postgres-init.sh "$backup/"
-docker compose start app caddy
-```
-
-Check both archive files. Docker’s `database` and `files` volumes persist across container replacement.
-
-## Update the domain setup
-
-Back up first. Download and check the new Linux tar.gz and SHA-256 file as above. Change only `NATTER_VERSION` in `.env` to the new package version, then rebuild the app and recreate Caddy alongside it.
+For manual Compose, verify the new Natter archive and checksum, change only `NATTER_VERSION`, then rebuild the app in the same project. Caddy shares the app network namespace, so recreate Caddy with the new app while keeping its data volume:
 
 ```sh
 docker compose stop caddy app
@@ -150,6 +168,6 @@ docker compose ps
 docker compose logs --tail=50 app caddy
 ```
 
-Recheck sign-in and two-way voice. Keep the old archive and backup until the new version passes. A database migration may require restoring the backup before rolling back.
+Keep old archives and backups until sign-in, uploads and two-way voice pass. A database migration may require restoring the backup before rolling back. Changing Caddy versions is a separate reviewed runtime update; do not discard its stored private keys to force renewal.
 
-[Read this guide on the Natter website](https://officialgamershub.com/Natter/host-caddy/).
+[Read this guide on the Natter website](https://natter.officialgamershub.com/host-caddy/).

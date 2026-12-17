@@ -15,7 +15,7 @@
 - [Host with Docker](Host-with-Docker)
 - [Host on Pterodactyl](Host-with-Pterodactyl)
 - [Update a Natter server](Update-a-Natter-server)
-- [Use a domain with Caddy](Use-a-domain-with-Caddy)
+- [Optional domain and Caddy setup](Use-a-domain-with-Caddy)
 
 **Use the client**
 

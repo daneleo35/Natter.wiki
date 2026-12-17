@@ -1,149 +1,176 @@
-Host Natter directly by IP on Linux x64. Natter creates and renews the certificate for its built-in encrypted connection. Direct hosting needs no domain or Caddy. Choose [guided setup](#direct-ip-with-guided-setup) or [manual setup](#host-directly-by-ip). For containers, see [Host with Docker](Host-with-Docker). For a domain name, see [Use a domain with Caddy](Use-a-domain-with-Caddy#linux-with-systemd).
+# Host on Linux
 
-**Not Released Yet**
+Host Natter on Linux x64 with encrypted direct-IP hosting. Choose [guided setup](#direct-ip-with-guided-setup) or [manual setup](#direct-ip-with-the-linux-archive).
 
-The next Linux server setup is in testing. Use the direct-IP instructions below with the current release.
+For containers, see [Host with Docker](https://natter.officialgamershub.com/host-docker/). For a domain name, see [Use a domain with Caddy](https://natter.officialgamershub.com/host-caddy/#linux-with-systemd).
 
-- **TOML configuration.** Guided systemd setup will put `NatterServer.toml` under `/var/lib/natter/instance`. Database credentials stay in protected storage.
-- **Archive setup and migration.** The launcher adds `setup`, `doctor`, `owner-recover`, and `migrate --preview`. Migration keeps the existing PostgreSQL database, uploads, TLS identity and original configuration. Preview it before applying any change.
-- **Automatic domain HTTPS.** The guided installer will offer a managed certificate for a public DNS name you control.
-- **Server plugin directory.** Private servers using signed catalogues can use `plugins` next to `NatterServer.toml`. Existing explicit plugin paths are retained.
+Natter 3.26.1 provides built-in encrypted hosting. Direct mode needs no domain, Caddy or separately installed certificate. It works with a reachable address on your local network or the internet. Members verify the server's key on first connection. Remote HTTP is not a supported replacement for HTTPS.
+
+The guided Linux systemd setup creates `/var/lib/natter/instance/NatterServer.toml` and manages the Node.js and PostgreSQL installation. The archive launcher also supports manual setup, local checks and migration of older configurations.
 
 ## Direct IP with guided setup
 
-The guided installer supports Ubuntu 24.04 and 26.04, Debian 12 and 13, and Fedora 43, 44 and 45 on x64 with systemd. [Download the Linux setup bundle](https://github.com/daneleo35/Natter/releases/latest/download/Natter-Server-Setup-linux-x64.tar.gz), extract it, and open a terminal in the extracted `Natter-Server-Setup-linux` directory. Run `sudo bash install-linux.sh`. Choose **2. Linux with systemd**, enter the server name and the IPv4 address players will use, then confirm the install. Natter prints a join address and the one-time owner code.
+The guided installer supports Ubuntu 24.04 and 26.04, Debian 12 and 13, and Fedora 43, 44 and 45 on x64 with systemd.
 
-On Fedora, Natter connects to PostgreSQL through the local Unix socket as the `natter` service user. If firewalld is active, [allow the ports for your network](https://officialgamershub.com/Natter/host-linux/#allow-connections).
+1. **Download** the [setup script](https://natter.officialgamershub.com/setup/install-linux.sh).
+2. **Install** by running `sudo bash install-linux.sh` from your download folder. Choose **Linux with systemd** or **Docker Compose**, name your server, confirm the address your group will use, then type **yes**. Natter sets up its own encrypted connection.
+3. **Join** in Natter using **Connect** and the address printed by setup. Choose **Advanced → Set up as the server owner** and enter your one-time owner code. Compare the fingerprint in the server startup output before choosing **Trust server**.
 
-## Host directly by IP
+Share the join address or create an invitation after you claim the server. A new guest joining by IP keeps the first server key their app sees. An invitation verifies the expected key on the first join. Keep the owner code private. If friends connect from another network, follow [Allow connections](#allow-connections). Run setup with `--advanced` to choose custom ports or update preferences.
 
-These manual commands use Ubuntu or Debian with PostgreSQL and systemd. Install [Node.js 24 LTS](https://nodejs.org/en/download) (24.14 or newer) system-wide and check with `node --version`. On Fedora, use guided setup or Docker.
+The server configuration for a current guided native installation is `/var/lib/natter/instance/NatterServer.toml`. Older installations can still have `/etc/natter/natter.env`. The installer keeps its Node.js runtime under `/opt/natter-node`. On Fedora, Natter connects to PostgreSQL through the local Unix socket as the `natter` service user.
 
-1. Download the **Linux x64 server** `.tar.gz` and its `.sha256` file from the [latest release](https://github.com/daneleo35/Natter/releases/latest). Open a terminal in that directory. Replace `X.Y.Z` with the version you downloaded.
+## Domain HTTPS with guided setup
 
-   ```sh
-   version=X.Y.Z
-   archive="Natter-Server-${version}-linux-x64.tar.gz"
-   sha256sum -c "${archive}.sha256"
-   ```
+This option is for a public DNS name with a publicly trusted certificate. Direct hosting is sufficient for ordinary Natter connections. For a hostname with Natter's own certificate, see the [domain guide](https://natter.officialgamershub.com/host-caddy/#use-a-hostname-with-natters-own-certificate).
 
-2. Create the service user and directories, then extract the archive. Stop if a command fails.
+Run setup with `--advanced`, select **advanced public-domain HTTPS**, then enter a public DNS hostname such as `voice.example.org`, without a URL scheme, port or path. Enter the reachable media address separately. Point every A/AAAA record at this host and allow/forward TCP **80** and **443** plus your media port (TCP and UDP, **44444** by default). Remove stale AAAA records. The installer does not change DNS, router forwarding or an existing proxy installation.
 
-   ```sh
-   sudo apt update
-   sudo apt install postgresql curl
-   sudo adduser --system --group --home /var/lib/natter natter
-   sudo install -d -m 0755 /opt/natter /etc/natter
-   sudo install -d -o natter -g natter -m 0750 /var/lib/natter/files
-   sudo install -d -o natter -g natter -m 0700 /var/lib/natter/tls
-   sudo tar -xzf "$archive" -C /opt/natter --strip-components=1
-   sudo install -o root -g natter -m 0640 /opt/natter/server.env.example /etc/natter/natter.env
-   sudo ln -s /etc/natter/natter.env /opt/natter/.env
-   sudo -u postgres createuser --pwprompt natter
-   sudo -u postgres createdb --owner=natter natter
-   ```
+Guided setup installs its pinned Caddy runtime as the `natter-https` systemd service. Natter's backend stays on private loopback. Share the full **`https://voice.example.org`** address once public certificate issuance succeeds. Caddy renews automatically while the service and ports remain available. Preserve `/var/lib/natter/tls/caddy`, including its certificate keys, and the protected generated configuration when backing up.
 
-3. Open `sudoedit /etc/natter/natter.env`. Set the database password you just chose, URL-encoding any special characters. `HUB_NAME` controls the name in the server browser and inside the client. Replace `192.168.1.20` with the LAN or public IP players will use. For IPv6, set both bind addresses to `::` and enter your IPv6 address in `API_TLS_IP` without brackets.
+If setup reports that trusted HTTPS is not ready, fix DNS/ports and inspect `sudo journalctl -u natter-https -n 60 --no-pager`. Then run the existing guided script in retry mode:
 
-   ```dotenv
-   NODE_ENV=production
-   HUB_NAME="Friday Crew"
-   DATABASE_URL=postgresql://natter:YOUR_URL_ENCODED_PASSWORD@127.0.0.1:5432/natter
-   FILE_ROOT=/var/lib/natter/files
-   API_BIND=0.0.0.0
-   API_TLS_IP=192.168.1.20
-   API_TLS_DIRECTORY=/var/lib/natter/tls
-   PORT=3090
-   MEDIA_BIND=0.0.0.0
-   MEDIA_PORT=44444
-   MUSIC_ENABLED=false
-   ```
+```sh
+sudo bash install-linux.sh --resume-https native
+```
 
-## Start the service
+This rechecks the saved domain setup rather than reinstalling Natter. There is no insecure HTTP fallback. Direct-IP mode continues to use Natter's automatically renewed private certificate and the client's **Trust server** prompt.
 
-1. Run `sudoedit /etc/systemd/system/natter.service` and enter this service definition. The archive’s `start-server.sh` reads `/opt/natter/.env`.
+## Direct IP with the Linux archive
 
-   ```ini
-   [Unit]
-   Description=Natter voice and chat server
-   Wants=network-online.target
-   After=network-online.target postgresql.service
+For manual installation on Ubuntu or Debian, install Node.js 24 LTS system-wide, PostgreSQL and curl. Check `node --version`. Download the current Linux x64 server archive from [Downloads](https://natter.officialgamershub.com/downloads/#server). Verify the checksum from the Natter website before extraction.
 
-   [Service]
-   Type=simple
-   User=natter
-   Group=natter
-   WorkingDirectory=/opt/natter
-   ExecStart=/opt/natter/start-server.sh
-   Restart=on-failure
-   RestartSec=3
+```sh
+version=3.26.1
+asset="Natter-Server-${version}-linux-x64.tar.gz"
+curl -fSLO "https://github.com/daneleo35/Natter/releases/download/v${version}/$asset"
+curl -fSLO "https://natter.officialgamershub.com/release-metadata/$asset.sha256"
+sha256sum -c "$asset.sha256"
+sudo adduser --system --group --home /var/lib/natter natter
+sudo install -d -m 0755 /opt/natter
+sudo install -d -o natter -g natter -m 0700 /var/lib/natter/instance
+sudo tar -xzf "$asset" -C /opt/natter --strip-components=1
+sudo -u postgres createuser --pwprompt natter
+sudo -u postgres createdb --owner=natter natter
+```
 
-   [Install]
-   WantedBy=multi-user.target
-   ```
+Create a private database connection file accessible only to the Natter service user. Enter your actual database URL and percent-encode any special password characters.
 
-2. Start Natter and check the journal.
+```sh
+sudo install -o natter -g natter -m 0600 /dev/null /var/lib/natter/instance/postgres-connection.txt
+sudo -u natter nano /var/lib/natter/instance/postgres-connection.txt
+```
 
-   ```sh
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now natter
-   sudo systemctl status natter --no-pager
-   sudo journalctl -u natter -n 60 --no-pager
-   ```
+For example, enter `postgresql://natter:YOUR_PASSWORD@127.0.0.1:5432/natter` on one line. From the extracted folder, initialise and check the instance:
 
-   Find the one-time owner code and `Natter direct join address` in the journal. Keep the code private and share the address with players. If you changed the HTTPS port from 3090, the address includes the port.
+```sh
+cd /opt/natter
+sudo -u natter ./start-server.sh setup --instance /var/lib/natter/instance --name "Friday Crew" --database-file /var/lib/natter/instance/postgres-connection.txt
+sudo -u natter ./start-server.sh doctor --instance /var/lib/natter/instance
+```
 
-3. Allow TCP **3090** and TCP and UDP **44444** in the firewall. Limit access to your LAN if all players are local. For internet hosting behind a router, forward the same ports. Keep PostgreSQL on TCP **5432** private.
+New internet-facing instances can include `--hosting internet --address YOUR_PUBLIC_IP` or the exact DNS hostname in the setup command. Natter creates and renews its own certificate. The same instance directory must be used on each launch. For a specific LAN adapter, set `Network.BindAddress` and `Security.CertificateAddress` to the correct interface IP.
 
-## Claim ownership and invite a friend
+## Start and check logs
 
-1. Open **Browse servers** in Natter and enter the join address from the journal. Under **Connection method**, choose **Claim server ownership**, enter your **Display name** and the journal’s owner code, and select **Claim and connect**. Choose **Trust server** when prompted. Compare the fingerprint with the journal.
-2. Keep your recovery key private. Open **More actions → Manage virtual server** to verify you have owner access. Set up rooms and permissions in [Manage a community](Manage-a-community).
-3. Send your friend the join address and any room password they need. After the owner has claimed the server, the friend can choose **Join as new member** and **Join server**. Natter does not require a member invite code. Send a test message and check that you can hear each other both ways. Treat a publicly reachable address as open to member registration and use channel permissions or passwords for private rooms.
+Create `/etc/systemd/system/natter.service` using `sudoedit`. The instance remains separate from the extracted binaries.
 
-For channel music, install FFmpeg, ffprobe and yt-dlp where the service can find them. If you changed `MUSIC_ENABLED` to `false`, set it back to `true` in `/etc/natter/natter.env` and restart. Playback that fetches media from the desktop client also uses tools on that computer’s `PATH`.
+```ini
+[Unit]
+Description=Natter voice and chat server
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=natter
+Group=natter
+WorkingDirectory=/opt/natter
+ExecStart=/opt/natter/start-server.sh start --instance /var/lib/natter/instance
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable --now natter
+sudo systemctl status natter --no-pager
+sudo journalctl -u natter -n 60 --no-pager
+```
+
+Find the owner code and direct join address in the log. Share the address with members, and ask them to verify the server fingerprint if prompted.
+
+## Allow connections
+
+Allow TCP **3090** and TCP and UDP **44444** in your firewall, or use the ports chosen during setup. For a LAN-only server, limit access to your local network. If players connect from the internet through a router, forward those ports. Keep PostgreSQL private.
+
+For guided **domain** mode, expose TCP **80/443** instead of the backend API port. Keep the media ports reachable independently; HTTPS alone does not carry ordinary voice/media traffic.
+
+If firewalld is active, run `sudo firewall-cmd --get-active-zones` and find the zone for the interface players connect through. Replace `public` below with that zone. Replace the port numbers if you changed them during setup.
+
+```sh
+sudo firewall-cmd --permanent --zone=public --add-port=3090/tcp --add-port=44444/tcp --add-port=44444/udp
+sudo firewall-cmd --reload
+```
+
+## Claim ownership and test
+
+1. In Natter’s **Browse servers**, enter the join address. Under **Connection method**, choose **Claim server ownership** and enter the code from setup or the journal. Choose **Trust server** when prompted. You can compare the key fingerprint in the prompt with the one in the journal. Check for **Manage virtual server**.
+2. Join from a second computer and open the same channel. Send a test message and confirm you can hear each other both ways.
 
 ## List your server publicly
 
-To opt in, see [List your server publicly](Manage-a-community#list-your-server-publicly).
+To list an internet-reachable server, sign in as its owner and open **Manage virtual server → Host**. Tick **Public server** and choose **Apply**. For built-in HTTPS, the directory detects your public IP and lists the name and address once it verifies reachability. Clear **Public server** and apply to remove the listing. [Public directory requirements](https://github.com/daneleo35/Natter/wiki/Manage-a-community#list-your-server-publicly)
 
-## Back up and update
+## Restart and read logs
 
-On a guided host running 3.0 or later, use the [owner update controls](Update-a-Natter-server). Use the manual procedure below for the first upgrade from 2.4.
+The service starts after a reboot. When the host comes back, run `systemctl is-active natter` and repeat the connection check for your setup. Use these commands after config changes and when checking the logs.
 
-1. Stop Natter while copying the database, file contents and config, and store the result in a private off-host location. The config contains the database password. These paths assume the setup above.
+```sh
+sudo systemctl restart natter
+sudo journalctl -u natter -f
+```
 
-   ```sh
-   backup="$HOME/natter-backup-$(date +%F-%H%M%S)"
-   install -d -m 0700 "$backup"
-   sudo systemctl stop natter
-   sudo -u postgres pg_dump -Fc natter > "$backup/natter.dump"
-   sudo tar -czf "$backup/files-and-config.tar.gz" -C / \
-     var/lib/natter/files etc/natter/natter.env
-   sudo -u postgres pg_restore --list < "$backup/natter.dump"
-   sudo tar -tzf "$backup/files-and-config.tar.gz"
-   sudo systemctl start natter
-   ```
+## Back up
 
-2. To update, read the release notes, verify the new archive’s checksum, and extract it into a fresh directory. Keep the same external config and file storage. Set `archive` to the new archive’s filename before running these commands from its download directory.
+Stop Natter for a consistent copy of the database and uploads. Store the backup off the host in a private location. The protected instance data contains database credentials.
 
-   ```sh
-   sha256sum -c "${archive}.sha256"
-   sudo test ! -e /opt/natter-previous
-   sudo mkdir /opt/natter-next
-   sudo tar -xzf "$archive" -C /opt/natter-next --strip-components=1
-   sudo ln -s /etc/natter/natter.env /opt/natter-next/.env
-   sudo systemctl stop natter
-   sudo mv /opt/natter /opt/natter-previous
-   sudo mv /opt/natter-next /opt/natter
-   sudo systemctl start natter
-   sudo journalctl -u natter -n 30 --no-pager
-   ```
+```sh
+backup="$HOME/natter-backup-$(date +%F-%H%M%S)"
+install -d -m 0700 "$backup"
+sudo systemctl stop natter
+sudo -u postgres pg_dump -Fc natter > "$backup/natter.dump"
+sudo tar -czf "$backup/files-and-config.tar.gz" -C / \
+  var/lib/natter/instance
+sudo systemctl start natter
+```
 
-3. Check reachability, voice, chat and uploads before removing the previous directory. For loopback HTTP or a reverse proxy, run `curl -fsS http://127.0.0.1:3090/health` too. Practise restoring the dump and file archive in a separate test instance. If a release migrates the database, restore your pre-update backup before rolling back to the previous package.
+For a guided/migrated installation, also back up the existing configured upload and certificate directories (commonly /var/lib/natter/files and /var/lib/natter/tls), along with the original protected configuration and updater settings. Keep the private key with your backup. Restoring it lets members reconnect with the key they already trust.
 
-For direct IP hosting, include `var/lib/natter/tls` in the file archive. Restore it with the rest of your data to keep the server key members already trust.
+## Update
 
-If the owner loses access, stop Natter, change to `/opt/natter` and run `sudo -u natter node --env-file=.env server/owner.mjs recover`. On a guided installation, use `/opt/natter-node/bin/node` in place of `node`. Start Natter again and use the new code to claim ownership before it expires. Recovery revokes existing sessions and can require members to reconnect.
+The guided updater can run in notification mode. Owners can check the latest release in **Server actions → Manage virtual server → Host → Server updates**. Choose **Update now → Install and restart** to have the host download the release, disconnect members, back up and restart. **Update when empty** lets everyone finish their session. On the host, run `sudo natter-update status` to see the result or `sudo natter-update mode auto` to opt into future idle-only updates.
 
-[Read this guide on the Natter website](https://officialgamershub.com/Natter/host-linux/).
+For a manual installation or an older server, use the archive procedure below.
+
+Check both backup files first. Read the release notes and download the new x64 archive from GitHub and its matching SHA-256 from the Natter website release-metadata directory. Run these commands from your download directory. Replace `VERSION`. Keep the previous installation until health, chat, uploads and voice pass.
+
+```sh
+sha256sum -c Natter-Server-VERSION-linux-x64.tar.gz.sha256
+sudo mkdir /opt/natter-next
+sudo tar -xzf Natter-Server-VERSION-linux-x64.tar.gz -C /opt/natter-next --strip-components=1
+
+sudo test ! -e /opt/natter-previous
+sudo systemctl stop natter
+sudo mv /opt/natter /opt/natter-previous
+sudo mv /opt/natter-next /opt/natter
+sudo systemctl start natter
+sudo journalctl -u natter -n 30 --no-pager
+```
+
+For manual TOML installations, keep the same separate instance directory in the service command. For older environment-based installations, preview migration with start-server.sh migrate --preview before changing the service; retain the original working directory/configuration and persistent paths. Repeat the Natter connection check from a second computer. If the new version migrated the database, use the pre-update database backup before rolling back to the old binary. Practise restoring the dump and file archive into a separate test instance before relying on a backup.
+
+[Read this guide on the Natter website](https://natter.officialgamershub.com/host-linux/).
