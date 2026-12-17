@@ -136,7 +136,7 @@ sudo journalctl -u natter -f
 
 ## Back up
 
-Stop Natter for a consistent copy of the database and uploads. Store the backup off the host in a private location. The protected instance data contains database credentials.
+Stop Natter for a consistent copy of the database and uploads. Store the backup off the host in a private location. The protected instance data contains database credentials. The following example applies to the fresh manual TOML installation above, where all instance data is under `/var/lib/natter/instance`.
 
 ```sh
 backup="$HOME/natter-backup-$(date +%F-%H%M%S)"
@@ -148,13 +148,13 @@ sudo tar -czf "$backup/files-and-config.tar.gz" -C / \
 sudo systemctl start natter
 ```
 
-For a guided/migrated installation, also back up the existing configured upload and certificate directories (commonly /var/lib/natter/files and /var/lib/natter/tls), along with the original protected configuration and updater settings. Keep the private key with your backup. Restoring it lets members reconnect with the key they already trust.
+For the default Linux guided systemd installation, back up `/var/lib/natter` and `/etc/natter` together with the PostgreSQL dump, instead of the smaller instance-only archive. Those directories include the instance, existing files, TLS identity and updater configuration. A migrated or custom instance may reference external upload or certificate directories; include those actual paths. Keep the private key with your backup. Restoring it lets members reconnect with the key they already trust.
 
 ## Update
 
 The guided updater can run in notification mode. Owners can check the latest release in **Server actions → Manage virtual server → Host → Server updates**. Choose **Update now → Install and restart** to have the host download the release, disconnect members, back up and restart. **Update when empty** lets everyone finish their session. On the host, run `sudo natter-update status` to see the result or `sudo natter-update mode auto` to opt into future idle-only updates.
 
-For a manual installation or an older server, use the archive procedure below.
+For the manual systemd installation above, use the archive procedure below. Older or customised installations should first review migration and their actual service, database and storage configuration.
 
 Check both backup files first. Read the release notes and download the new x64 archive from GitHub and its matching SHA-256 from the Natter website release-metadata directory. Run these commands from your download directory. Replace `VERSION`. Keep the previous installation until health, chat, uploads and voice pass.
 
@@ -162,7 +162,6 @@ Check both backup files first. Read the release notes and download the new x64 a
 sha256sum -c Natter-Server-VERSION-linux-x64.tar.gz.sha256
 sudo mkdir /opt/natter-next
 sudo tar -xzf Natter-Server-VERSION-linux-x64.tar.gz -C /opt/natter-next --strip-components=1
-
 sudo test ! -e /opt/natter-previous
 sudo systemctl stop natter
 sudo mv /opt/natter /opt/natter-previous
