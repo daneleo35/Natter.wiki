@@ -31,3 +31,7 @@ docker build -f Dockerfile.public -t natter/public-wings:3.26.1 \
 ## Invite your group
 
 Share the address as `IP:port`, or create an invitation from the server. Guests enter a display name and choose **Join as a new member**. They can compare the server fingerprint with you if their client shows **Trust server**. Keep the owner code private. Preserve the server's data volume and its TLS keys when moving it to a different host.
+
+## Managed provider packages
+
+On a compatible server build, the provider can start the instance using a protected version 1 JSON policy. Set the provider-only hosting mode and policy path variables, use a node-managed read-only policy mount outside the customer's data volume, and keep a provider-managed writable TLS mount and separate certificate-verified PostgreSQL service. See [Hosting Provider Mode](Hosting-Provider-Mode) for slot packages and example policy files. Managed Docker has been tested. Actual managed Pterodactyl panel and Wings acceptance is still in progress.

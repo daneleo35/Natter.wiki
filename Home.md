@@ -13,12 +13,14 @@ Direct hosting uses the encrypted connection provided by Natter. You do not need
 
 - [Host a Natter server on Linux](Host-a-Natter-server-on-Linux) to install with systemd.
 - [Host with Docker](Host-with-Docker) to run Natter with Compose.
+- [Hosting Provider Mode](Hosting-Provider-Mode) to provision managed packages, slot upgrades and provider-owned limits on compatible servers.
 - [Update a Natter server](Update-a-Natter-server)
 - [Optional domain and Caddy setup](Use-a-domain-with-Caddy)
 - [Host on Windows](Host-on-Windows) to use the guided setup or the server ZIP.
 - [Manage a community](Manage-a-community) to list your server publicly, set up roles and moderate clips.
 - [Channel administration](Channel-administration) to delegate rooms, inspect permissions and review a batch before saving.
 - [Connections, storage and encryption](Connections-storage-and-encryption) for limits, where files live and who can access voice audio.
+- [End-to-end encryption](End-to-end-encryption) for supported protected calls, chat and attachments, device approval and server setup.
 
 ## Use the client
 

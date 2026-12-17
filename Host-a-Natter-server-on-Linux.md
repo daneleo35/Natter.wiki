@@ -173,3 +173,7 @@ sudo journalctl -u natter -n 30 --no-pager
 For manual TOML installations, keep the same separate instance directory in the service command. For older environment-based installations, preview migration with start-server.sh migrate --preview before changing the service; retain the original working directory/configuration and persistent paths. Repeat the Natter connection check from a second computer. If the new version migrated the database, use the pre-update database backup before rolling back to the old binary. Practise restoring the dump and file archive into a separate test instance before relying on a backup.
 
 [Read this guide on the Natter website](https://natter.officialgamershub.com/host-linux/).
+
+## Managed hosting and protected connections
+
+For provider-managed packages, see [Hosting Provider Mode](Hosting-Provider-Mode). Use a compatible server build and keep the provider policy outside customer-managed data. See [End-to-end encryption](End-to-end-encryption) for automatic protection of calls and conversations on compatible servers.

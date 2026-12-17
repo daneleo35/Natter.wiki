@@ -136,3 +136,7 @@ Test sign-in, uploads and two-way voice from another computer. Keep the old arch
 The owner can tick **Public server** under **Manage virtual server → Host** and choose **Apply**. The directory lists the server at its public IP once it verifies reachability. Clear the option and apply to remove the listing.
 
 [Read this guide on the Natter website](https://natter.officialgamershub.com/host-docker/).
+
+## Managed hosting and protected connections
+
+For provider-managed packages, see [Hosting Provider Mode](Hosting-Provider-Mode). Use a compatible server build and keep the provider policy outside customer-managed data. See [End-to-end encryption](End-to-end-encryption) for automatic protection of calls and conversations on compatible servers.

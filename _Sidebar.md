@@ -14,6 +14,7 @@
 - [Host on Windows](Host-on-Windows)
 - [Host with Docker](Host-with-Docker)
 - [Host on Pterodactyl](Host-with-Pterodactyl)
+- [Hosting Provider Mode](Hosting-Provider-Mode)
 - [Update a Natter server](Update-a-Natter-server)
 - [Optional domain and Caddy setup](Use-a-domain-with-Caddy)
 
@@ -29,3 +30,4 @@
 - [Channel administration](Channel-administration)
 - [Channel permissions in API 1](Channel-permissions-API)
 - [Connections, storage and encryption](Connections-storage-and-encryption)
+- [End-to-end encryption](End-to-end-encryption)

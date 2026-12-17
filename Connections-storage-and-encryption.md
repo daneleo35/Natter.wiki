@@ -12,6 +12,8 @@ Natter enforces a limit per running server. The default is **200 simultaneous cl
 
 These values are admission and storage settings. Actual voice and screen-sharing capacity also depends on host bandwidth and hardware.
 
+Compatible managed servers support [Hosting Provider Mode](Hosting-Provider-Mode), with a separate provider-controlled policy for connection capacity, room limits, shared media, storage, integrations and plugins. Customers can review their allowances in **Manage virtual server → Hosting Plan**. Independent servers continue to manage their own limits.
+
 ## What your host stores
 
 - **PostgreSQL** holds server accounts, password hashes where configured, hashed session and recovery tokens, channel and group settings, profile data and recording preferences, chat and read state, pins, audit entries, file metadata and upload progress. It also stores uploaded soundboard audio and its metadata, including pending review status.
@@ -28,10 +30,10 @@ These values are admission and storage settings. Actual voice and screen-sharing
 
 ## How voice is encrypted
 
-Natter uses WebRTC DTLS-SRTP between each client and the server for voice, whispers and screen-sharing media. The server runs a selective forwarding unit. It terminates each encrypted transport, can access the media, and sends it over a separate encrypted transport to each recipient. Other people on the network cannot read that media from the transport alone. The host can access the audio passing through the server.
+In standard calls, Natter uses WebRTC DTLS-SRTP between each client and the server for voice, whispers and screen-sharing media. The server terminates these encrypted transports. In protected calls on compatible clients and servers, approved devices encrypt and decrypt the media end to end. Protected conversations also support encrypted message content, threads and file attachments. See [End-to-end encryption](End-to-end-encryption) for supported workflows, the encryption indicator, device approval and server configuration.
 
 The standard server routes live voice without saving a call recording. A participant can record audio their client can receive with the clipping tools. Saved clips and exported files have their own storage rules described above.
 
 To exclude your voice from individual capture in current Natter clients, turn off **Allow voice recording** in your server profile. The preference is per server and is enforced when recorded clips are submitted or approved. System audio and external recorders can still capture playback.
 
-Remote sign-in, chat, file transfers and signalling use HTTPS and WSS. Natter 3.26.1 can [host its own encrypted connection](Host-a-Natter-server-on-Linux#direct-ip-with-guided-setup) over a reachable IP address or exact DNS hostname. It creates and renews its own certificate; a domain, Caddy and a separately provisioned certificate are optional. On a direct connection, compare the server fingerprint before choosing **Trust server**. Natter remembers that key. Remote plaintext HTTP remains unsupported, including LAN connections on Android. The voice encryption indicator reports the state of your WebRTC connection to the server.
+Remote sign-in, chat, file transfers and signalling use HTTPS and WSS. Natter can [host its own encrypted connection](Host-a-Natter-server-on-Linux#direct-ip-with-guided-setup) over a reachable IP address or exact DNS hostname. It creates and renews its own certificate. A domain, Caddy and a separately provisioned certificate are optional. On a direct connection, compare the server fingerprint before choosing **Trust server**. Natter remembers that key. Remote plaintext HTTP remains unsupported, including LAN connections on Android. Check the **End-to-end encryption** indicator for protected calls and conversations.

@@ -7,3 +7,7 @@ Choose one setup method for Windows x64. Natter provides its own encrypted conne
 - [Optional public domain and certificate](https://natter.officialgamershub.com/host-caddy/) explains when a reverse proxy or Caddy is useful.
 
 [Read this guide on the Natter website](https://natter.officialgamershub.com/host-windows/).
+
+## Managed hosting and protected connections
+
+For provider-managed packages, see [Hosting Provider Mode](Hosting-Provider-Mode). Use a compatible server build and keep the provider policy outside customer-managed data. See [End-to-end encryption](End-to-end-encryption) for automatic protection of calls and conversations on compatible servers.
